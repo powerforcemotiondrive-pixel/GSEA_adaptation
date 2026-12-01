@@ -114,6 +114,101 @@
                   color 0.16s ease;
       will-change: transform;
     }
+
+    /* Rock-Solid Static Deck Geometry - Exact Match to Semester 1 */
+    .moodle-deck-canvas {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background-color: #ffffff;
+      transition: box-shadow 0.4s ease;
+    }
+
+    .workspace-split {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 0%;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .sidebar-menu {
+      width: 100%;
+      background-color: #f8fafc;
+      border-right: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      max-height: 9rem;
+      overflow-y: auto;
+    }
+
+    .content-panel {
+      flex: 1 1 0%;
+      background-color: #ffffff;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    @media (min-width: 768px) {
+      .moodle-deck-canvas {
+        height: 690px;
+        min-height: 690px;
+        max-height: 690px;
+      }
+      .workspace-split {
+        flex-direction: row;
+        height: 100%;
+        max-height: none;
+      }
+      .sidebar-menu {
+        width: 16rem;
+        height: 100%;
+        max-height: none;
+      }
+      .content-panel {
+        height: 100%;
+        max-height: none;
+        overflow-y: auto;
+        padding-bottom: 1.5rem;
+      }
+    }
+
+    /* Status footer clearance for letter descenders (g, y, p, q, j) */
+    .moodle-deck-canvas > footer {
+      min-height: 38px;
+      line-height: 1.4;
+      padding-top: 0.625rem;
+      padding-bottom: 0.625rem;
+    }
+
+    #action-links-container {
+      min-height: 38px;
+    }
+
+    /* Subtle slim scrollbar for internal content pane */
+    .content-panel::-webkit-scrollbar,
+    .sidebar-menu::-webkit-scrollbar {
+      width: 6px;
+    }
+    .content-panel::-webkit-scrollbar-track,
+    .sidebar-menu::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 4px;
+    }
+    .content-panel::-webkit-scrollbar-thumb,
+    .sidebar-menu::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    .content-panel::-webkit-scrollbar-thumb:hover,
+    .sidebar-menu::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
   </style>
 </head>
 <body class="bg-canvas-adaptation min-h-screen flex items-center justify-center" style="background-color: #f1f5f9;">
@@ -175,7 +270,7 @@
       <!-- Workspace Body -->
       <div class="flex-1 flex flex-col md:flex-row overflow-hidden workspace-split">
         <!-- Sidebar Directory -->
-        <div class="w-full md:w-64 bg-slate-50 border-r border-slate-200 flex flex-col shrink-0 max-h-40 md:max-h-none overflow-y-auto overflow-x-hidden sidebar-menu">
+        <div class="w-full md:w-64 bg-slate-50 border-r border-slate-200 flex flex-col shrink-0 max-h-32 md:max-h-none overflow-y-auto overflow-x-hidden sidebar-menu">
           <div class="p-2.5 bg-slate-200/70 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-600">
             Areas of Study
           </div>
