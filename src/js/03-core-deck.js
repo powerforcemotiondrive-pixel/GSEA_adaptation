@@ -232,20 +232,20 @@
       if (actionsEl) {
         if (area.hasSlides) {
           actionsEl.innerHTML = `
-            <button type="button" onclick="openAreaDrawer(${currentIndex})" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold text-white bg-amber-600 hover:bg-amber-700 border border-amber-700 shadow-xs transition-all cursor-pointer">
-              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 13v-1m4 1v-3m4 3V8M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
+            <button type="button" onclick="openAreaDrawer(${currentIndex})" class="inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs font-bold tracking-wide text-white bg-amber-600 hover:bg-amber-700 border border-black/10 shadow-xs transition-all duration-150 cursor-pointer select-none hover:shadow-md hover:-translate-y-[1px] active:translate-y-0">
               <span>View Slide Deck</span>
+              <span class="font-bold text-sm leading-none" aria-hidden="true">⇥</span>
             </button>
-            <a href="${area.slidesUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold text-slate-800 bg-white hover:bg-slate-100 border border-slate-300 shadow-xs transition-all no-underline">
+            <a href="${area.slidesUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs font-bold tracking-wide text-slate-800 bg-white hover:bg-slate-100 border border-slate-300 shadow-xs transition-all duration-150 cursor-pointer select-none hover:shadow-md hover:-translate-y-[1px] active:translate-y-0 no-underline">
               <span>Fullscreen Presentation</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
           `;
         } else {
           actionsEl.innerHTML = `
-            <button type="button" onclick="openAreaDrawer(${currentIndex})" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold text-white bg-slate-800 hover:bg-slate-900 border border-slate-900 shadow-xs transition-all cursor-pointer">
+            <button type="button" onclick="openAreaDrawer(${currentIndex})" class="inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs font-bold tracking-wide text-white bg-slate-800 hover:bg-slate-900 border border-black/10 shadow-xs transition-all duration-150 cursor-pointer select-none hover:shadow-md hover:-translate-y-[1px] active:translate-y-0">
               <span>Open Study Space</span>
-              <span aria-hidden="true">&rarr;</span>
+              <span class="font-bold text-sm leading-none" aria-hidden="true">⇥</span>
             </button>
             <span class="font-mono text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-1.5 rounded-md bg-slate-100 text-slate-600 border border-slate-200">${area.statusLabel}</span>
           `;

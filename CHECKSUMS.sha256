@@ -2,14 +2,14 @@
 # ENAC GSEA Adaptation Course — Cryptographic SHA-256 Manifest
 # Author & Pedagogical Architect: Phil PARRIS (Département LH / LAN)
 # © 2026 Phil PARRIS. All Rights Reserved.
-# Generated: 2026-12-01T13:34:01.658Z
+# Generated: 2026-12-01T14:03:19.467Z
 # ============================================================================
 
 d95de6a07deea59d2c13b1f4105ab1e88d2259a4a466d25c4737527af4e37adc  imsmanifest.xml
 dead96742bdf6da10de30de54d0cf61d1aedf283ec39b44c731e14e4ef803b3c  COPYRIGHT.md
-5ed8686b389568c1cb467140d5067404f9dc80301982e5edfd3fb71e17752861  index.html
+9c9e1724e1beb513a9d74264779fb4b4de3e9c8fb26fec937d3f5c09d4caabc5  index.html
 125f801575de19ee0b3ddac30856554ff69341925e99caa059a87c054f596b6c  vocabulary-slides.html
-d2b13be3cab669b94d397276cdbff4d4070578c9250d75a273ea4340c74f910c  output.css
+50018225a5a39e031da17f49c076a3d0330f96fc342ddf9a6c71dea703d54de3  output.css
 bfe77c5be4ed68875583adda17d6082c8dd032044df6f47d5829effcbdf28b6f  images/card_01_introduction.jpg
 fba615db90bbc50495f2314231c7a407fb556b5a03ba30197053b918465ea940  images/card_02_vocabulary.jpg
 37d563a06378c34a7a7f52195b535614b0ffa8f3434f6c8f360cf99b24a5435e  images/card_03_fluency.jpg

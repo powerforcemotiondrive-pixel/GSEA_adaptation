@@ -33,6 +33,7 @@
 
     button,
     a[role="button"],
+    .module-buttons-group button,
     #action-links-container a,
     #action-links-container button,
     #prev-btn,
@@ -113,6 +114,17 @@
                   box-shadow 0.16s ease,
                   color 0.16s ease;
       will-change: transform;
+    }
+
+    .module-buttons-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+    @media (min-width: 640px) {
+      .module-buttons-group {
+        gap: 3px;
+      }
     }
 
     /* Rock-Solid Static Deck Geometry - Exact Match to Semester 1 */
@@ -243,27 +255,68 @@
         </div>
       </header>
 
-      <!-- Flight Deck Ribbon (Streamlined: No Tracks, No Modules) -->
-      <nav id="flight-deck-ribbon" class="bg-[#0f172a] text-white px-3 sm:px-5 py-1.5 sm:py-2 border-b border-[#090d16] flex items-center justify-between gap-2 shrink-0 z-10 overflow-x-auto no-scrollbar">
-        <div class="flex-1 flex items-center justify-start gap-2 min-w-fit">
-          <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-300 bg-black/35 px-2.5 py-0.5 rounded-md border border-white/10">6 Areas of Study</span>
+      <!-- Flight Deck Navigation Ribbon -->
+      <nav id="flight-deck-ribbon" class="bg-[#0f172a] text-white px-2 sm:px-5 py-1.5 sm:py-2 border-b border-[#090d16] flex items-center justify-between gap-1 sm:gap-3 shrink-0 z-10 transition-colors duration-200 overflow-x-auto no-scrollbar">
+        <!-- Left: Curriculum Track Switcher (Muted — Single Track Adaptation Course) -->
+        <div class="flex-1 flex items-center justify-start gap-1.5 sm:gap-2 shrink-0 min-w-fit">
+          <span class="text-[10px] font-black uppercase tracking-wider text-slate-300 mobile-hide">Track:</span>
+          <div id="program-switcher" class="inline-flex items-center bg-black/40 p-0.5 rounded-lg border border-white/15 shadow-inner" role="tablist" aria-label="Curriculum Track">
+            <button id="prog-btn-ag"
+                    type="button"
+                    role="tab"
+                    disabled
+                    aria-disabled="true"
+                    aria-selected="false"
+                    title="Not applicable in Adaptation Course"
+                    class="px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-[11px] sm:text-xs font-semibold transition-all cursor-not-allowed flex items-center gap-1 sm:gap-1.5 text-white/30 opacity-40 select-none">
+              <svg width="13" height="13" class="w-3.5 h-3.5 shrink-0 opacity-60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+              <span>AG</span>
+            </button>
+            <button id="prog-btn-aas"
+                    type="button"
+                    role="tab"
+                    disabled
+                    aria-disabled="true"
+                    aria-selected="false"
+                    title="Not applicable in Adaptation Course"
+                    class="px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-[11px] sm:text-xs font-semibold transition-all cursor-not-allowed flex items-center gap-1 sm:gap-1.5 text-white/30 opacity-40 select-none">
+              <svg width="13" height="13" class="w-3.5 h-3.5 shrink-0 opacity-60" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+              <span>AT</span>
+            </button>
+          </div>
         </div>
 
+        <!-- Center: Flight Deck HUD Callsign Badge -->
         <div class="flex items-center justify-center shrink-0 px-2 mobile-hide">
           <a id="promo-callsign-badge"
              href="https://e-campus.enac.fr"
              target="_blank"
              rel="noopener noreferrer"
-             class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/45 border border-amber-500/40 shadow-inner transition-all duration-300 select-none group cursor-pointer hover:border-amber-400 hover:bg-black/60 hover:-translate-y-[1px] no-underline"
+             class="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-black/45 backdrop-blur-xs border border-white/15 shadow-inner transition-all duration-300 select-none group cursor-pointer hover:border-white/40 hover:bg-black/60 hover:-translate-y-[1px] active:translate-y-0 no-underline"
              title="Return to ENAC e-Campus (https://e-campus.enac.fr) ↗">
-            <span id="promo-badge-dot" class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
-            <span id="promo-badge-text" class="text-[10px] sm:text-[11px] font-mono font-black tracking-wider text-slate-100 uppercase group-hover:text-white">GSEA ADAPTATION</span>
+            <span id="promo-badge-dot" class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse transition-all duration-300"></span>
+            <span id="promo-badge-text" class="text-[10px] sm:text-[11px] font-mono font-black tracking-wider text-slate-100 uppercase transition-colors duration-300 group-hover:text-white">GSEA ADAPTATION</span>
             <svg class="w-2.5 h-2.5 text-slate-400 group-hover:text-white opacity-0 group-hover:opacity-100 -ml-0.5 transition-all duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
           </a>
         </div>
 
-        <div class="flex-1 flex items-center justify-end gap-2 min-w-fit">
-          <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-300 mobile-hide">ENAC &bull; LH / LAN</span>
+        <!-- Right: Module Selection Tabs (MOD 1 active / MOD 2 & MOD 3 muted) -->
+        <div class="flex-1 flex items-center justify-end gap-1.5 sm:gap-2 shrink-0 min-w-fit">
+          <span class="text-[10px] font-black uppercase tracking-wider text-slate-300 flex items-center gap-1">
+            <svg width="12" height="12" class="w-3 h-3 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"></path></svg>
+            <span>Module:</span>
+          </span>
+          <div id="module-selector-container" class="module-buttons-group inline-flex items-center bg-black/40 p-0.5 rounded-lg border border-white/15 shadow-inner" role="tablist" aria-label="Course Module Selection">
+            <button type="button" role="tab" aria-pressed="true" title="Module 01: 6 Areas of Study" style="background-color: #d97706; border-color: #b45309; color: #ffffff;" class="flex items-center justify-center px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-[11px] sm:text-xs font-black tracking-wide border shadow-xs text-white select-none cursor-default">
+              <span class="font-mono font-bold text-[10.5px] sm:text-xs tracking-tight">MOD 1</span>
+            </button>
+            <button type="button" role="tab" disabled aria-disabled="true" aria-pressed="false" title="Not applicable in Adaptation Course — single module" style="color: rgba(255, 255, 255, 0.3);" class="flex items-center justify-center px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-[11px] sm:text-xs font-semibold tracking-wide border border-transparent cursor-not-allowed select-none opacity-35">
+              <span class="font-mono font-bold text-[10.5px] sm:text-xs tracking-tight">MOD 2</span>
+            </button>
+            <button type="button" role="tab" disabled aria-disabled="true" aria-pressed="false" title="Not applicable in Adaptation Course — single module" style="color: rgba(255, 255, 255, 0.3);" class="flex items-center justify-center px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-[11px] sm:text-xs font-semibold tracking-wide border border-transparent cursor-not-allowed select-none opacity-35">
+              <span class="font-mono font-bold text-[10.5px] sm:text-xs tracking-tight">MOD 3</span>
+            </button>
+          </div>
         </div>
       </nav>
 
@@ -272,7 +325,7 @@
         <!-- Sidebar Directory -->
         <div class="w-full md:w-64 bg-slate-50 border-r border-slate-200 flex flex-col shrink-0 max-h-32 md:max-h-none overflow-y-auto overflow-x-hidden sidebar-menu">
           <div class="p-2.5 bg-slate-200/70 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-600">
-            Areas of Study
+            Contents Menu
           </div>
           <div id="deck-menu" class="p-2 space-y-1.5">
             <!-- Populated via script -->
@@ -345,7 +398,7 @@
         </div>
 
         <div class="flex items-center justify-center shrink-0 px-2 mobile-hide">
-          <button id="deck-fullscreen-btn" type="button" onclick="toggleDeckFullScreen()" class="w-7 h-7 inline-flex items-center justify-center rounded-lg bg-black/40 hover:bg-black/60 text-slate-300 hover:text-white border border-white/15 shadow-inner transition-all duration-150 cursor-pointer select-none mobile-hide" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">
+          <button id="deck-fullscreen-btn" type="button" onclick="toggleDeckFullScreen()" class="w-7 h-7 inline-flex items-center justify-center rounded-lg bg-black/40 hover:bg-black/60 active:bg-black/80 text-slate-300 hover:text-white border border-white/15 shadow-inner transition-all duration-150 cursor-pointer hover:-translate-y-[0.5px] active:translate-y-0 select-none mobile-hide" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">
             <svg id="deck-fs-icon-expand" width="14" height="14" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
             <svg id="deck-fs-icon-compress" width="14" height="14" class="w-3.5 h-3.5 shrink-0 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 4v4H4m0 0l5-5M16 4v4h4m0 0l-5-5M8 20v-4H4m0 0l5 5M16 20v-4h4m0 0l-5 5"/></svg>
           </button>
@@ -373,19 +426,21 @@
     <div class="fixed inset-y-0 right-0 max-w-full flex pl-0 sm:pl-10">
       <div id="deck-modal-drawer" class="w-screen max-w-4xl 2xl:max-w-6xl h-full bg-white shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300 ease-in-out">
 
-        <header id="modal-header" class="textured-surface bg-[#1e293b] text-white px-4 py-3.5 sm:px-6 sm:py-4 flex items-center justify-between gap-3 border-b border-[#0f172a] shrink-0">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span id="modal-tag" class="bg-amber-500/15 border border-amber-500/35 text-amber-300 font-mono text-[10.5px] sm:text-xs font-bold px-2.5 py-0.5 sm:py-1 rounded-md tracking-wide shrink-0">Area 02</span>
-            <h3 id="modal-title" class="text-sm sm:text-base font-bold text-white truncate">Study Materials</h3>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <a id="modal-open-external-btn" href="vocabulary-slides.html" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-xs transition-all no-underline">
-              <span>Open Fullscreen Slides</span>
-              <span aria-hidden="true">&rarr;</span>
-            </a>
-            <button id="modal-close-btn" type="button" aria-label="Close modal" class="text-slate-300 hover:text-white bg-white/10 hover:bg-white/20 border border-white/10 p-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer">
-              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
-            </button>
+        <header id="modal-header" class="textured-surface bg-[#1e293b] text-white px-4 py-3.5 sm:px-6 sm:py-4 flex flex-col gap-3 border-b border-[#0f172a] shrink-0">
+          <div class="flex items-center justify-between gap-2.5 sm:gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span id="modal-tag" class="bg-amber-500/15 border border-amber-500/35 text-amber-300 font-mono text-[10.5px] sm:text-xs font-bold px-2.5 py-0.5 sm:py-1 rounded-md tracking-wide w-fit shrink-0">Area 02</span>
+              <h2 id="modal-title" class="text-sm sm:text-base font-bold text-white truncate">Study Materials</h2>
+            </div>
+            <div class="flex items-center space-x-2 shrink-0">
+              <a id="modal-open-external-btn" href="vocabulary-slides.html" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-xs transition-all no-underline">
+                <span>Open Fullscreen Slides</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+              <button id="modal-close-btn" type="button" aria-label="Close modal" class="text-slate-300 hover:text-white bg-white/10 hover:bg-white/20 border border-white/10 p-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+              </button>
+            </div>
           </div>
         </header>
 
@@ -393,7 +448,7 @@
           <!-- Populated dynamically -->
         </div>
 
-        <footer id="modal-drawer-footer" class="textured-surface bg-[#0f172a] border-t border-[#090d16] px-4 py-2.5 sm:px-6 sm:py-3 hidden sm:flex items-center justify-between text-xs text-slate-300 shrink-0 shadow-inner">
+        <footer id="modal-drawer-footer" class="textured-surface bg-[#0f172a] border-t border-[#090d16] px-4 py-2.5 sm:px-6 sm:py-3 pb-[max(0.625rem,env(safe-area-inset-bottom))] hidden sm:flex items-center justify-between text-xs text-slate-300 shrink-0 shadow-inner">
           <div class="flex items-center gap-2">
             <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
             <span id="modal-scorm-status" class="font-medium text-slate-200">SCORM 1.2 Connected &bull; Active Tracking</span>
@@ -862,20 +917,20 @@
       if (actionsEl) {
         if (area.hasSlides) {
           actionsEl.innerHTML = `
-            <button type="button" onclick="openAreaDrawer(${currentIndex})" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold text-white bg-amber-600 hover:bg-amber-700 border border-amber-700 shadow-xs transition-all cursor-pointer">
-              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 13v-1m4 1v-3m4 3V8M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
+            <button type="button" onclick="openAreaDrawer(${currentIndex})" class="inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs font-bold tracking-wide text-white bg-amber-600 hover:bg-amber-700 border border-black/10 shadow-xs transition-all duration-150 cursor-pointer select-none hover:shadow-md hover:-translate-y-[1px] active:translate-y-0">
               <span>View Slide Deck</span>
+              <span class="font-bold text-sm leading-none" aria-hidden="true">⇥</span>
             </button>
-            <a href="${area.slidesUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold text-slate-800 bg-white hover:bg-slate-100 border border-slate-300 shadow-xs transition-all no-underline">
+            <a href="${area.slidesUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs font-bold tracking-wide text-slate-800 bg-white hover:bg-slate-100 border border-slate-300 shadow-xs transition-all duration-150 cursor-pointer select-none hover:shadow-md hover:-translate-y-[1px] active:translate-y-0 no-underline">
               <span>Fullscreen Presentation</span>
               <span aria-hidden="true">&rarr;</span>
             </a>
           `;
         } else {
           actionsEl.innerHTML = `
-            <button type="button" onclick="openAreaDrawer(${currentIndex})" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold text-white bg-slate-800 hover:bg-slate-900 border border-slate-900 shadow-xs transition-all cursor-pointer">
+            <button type="button" onclick="openAreaDrawer(${currentIndex})" class="inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs font-bold tracking-wide text-white bg-slate-800 hover:bg-slate-900 border border-black/10 shadow-xs transition-all duration-150 cursor-pointer select-none hover:shadow-md hover:-translate-y-[1px] active:translate-y-0">
               <span>Open Study Space</span>
-              <span aria-hidden="true">&rarr;</span>
+              <span class="font-bold text-sm leading-none" aria-hidden="true">⇥</span>
             </button>
             <span class="font-mono text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-1.5 rounded-md bg-slate-100 text-slate-600 border border-slate-200">${area.statusLabel}</span>
           `;
