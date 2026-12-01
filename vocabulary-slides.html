@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--
+    ==========================================================================
+    ENAC GSEA Adaptation Course — Vocabulary Presentation Deck
+    © 2026 Phil PARRIS. All Rights Reserved.
+    Author & Pedagogical Architect: Phil PARRIS (Département LH / LAN)
+    Protected under the French Intellectual Property Code (Articles L.111-1 & L.121-1).
+    Strictly licensed for official ENAC GSEA training.
+    ==========================================================================
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Phil PARRIS">
+  <meta name="creator" content="Phil PARRIS (ENAC LH/LAN)">
+  <meta name="copyright" content="© 2026 Phil PARRIS. All Rights Reserved.">
+  <title>MCTA Adaptation Course - Vocabulary (ENAC)</title>
+  <style>
+    :root {
+      --navy: #0F3955;
+      --dark-blue: #00194C;
+      --slate-900: #0f172a;
+      --slate-600: #475569;
+      --slate-200: #e2e8f0;
+      --sky: #0284c7;
+      --sky-soft: #f0f9ff;
+      --sky-border: #bae6fd;
+      --amber: #d97706;
+      --green: #00B050;
+      --gray-num: #3F3F3F;
+      --gray-note: #64748b;
+      --slide-w: 960px;
+      --slide-h: 540px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: #f1f5f9;
+      background-image: radial-gradient(rgba(15, 23, 42, 0.075) 1.2px, transparent 1.2px);
+      background-size: 20px 20px;
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      color: var(--navy);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      user-select: text;
+    }
+
+    /* Clean Light-Mode Projector Topbar */
+    .topbar {
+      height: 48px;
+      background: #ffffff;
+      color: var(--slate-900);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      border-bottom: 1px solid var(--slate-200);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      flex-shrink: 0;
+      z-index: 20;
+      font-size: 13px;
+      gap: 12px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .hub-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #f8fafc;
+      color: var(--slate-900);
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .hub-back-link:hover {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    body.in-iframe .hub-back-link {
+      display: none !important;
+    }
+
+    .topbar-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      padding: 3px 8px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .topbar-title {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 800;
+      font-size: 13.5px;
+      letter-spacing: 0.2px;
+      color: var(--slate-900);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      background: #f8fafc;
+      color: var(--slate-900);
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 5px 11px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    .nav-btn-primary {
+      background: #d97706;
+      color: #ffffff;
+      border-color: #b45309;
+    }
+
+    .nav-btn-primary:hover:not(:disabled) {
+      background: #b45309;
+      color: #ffffff;
+      border-color: #92400e;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .slide-select {
+      background: #ffffff;
+      color: var(--slate-900);
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      max-width: 245px;
+      cursor: pointer;
+    }
+
+    .slide-counter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--slate-900);
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 9px;
+      min-width: 68px;
+      text-align: center;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      background: #e2e8f0;
+      flex-shrink: 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--amber);
+      width: 2.85%;
+      transition: width 0.2s ease;
+    }
+
+    /* Viewport stage scaling 960x540 cleanly inside light canvas */
+    .stage-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 14px;
+    }
+
+    .slide-stage {
+      width: var(--slide-w);
+      height: var(--slide-h);
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      position: relative;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+      transform-origin: center center;
+      flex-shrink: 0;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      background: #ffffff;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    /* Light-Mode Split-Sidebar Layout (Slides 2, 4, 5, 7-24, 26-30, 32-33) */
+    .split-left {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 314px;
+      height: 540px;
+      background: #f8fafc;
+      color: var(--navy);
+      border-right: 1px solid #e2e8f0;
+    }
+
+    .split-rule-top {
+      position: absolute;
+      left: 23px;
+      top: 160px;
+      width: 264px;
+      height: 4px;
+      background: var(--navy);
+      border-radius: 2px;
+    }
+
+    .split-rule-mid {
+      position: absolute;
+      left: 65px;
+      top: 253.5px;
+      width: 172px;
+      height: 3px;
+      background: var(--amber);
+      border-radius: 2px;
+    }
+
+    .split-book {
+      position: absolute;
+      left: 50px;
+      top: 364px;
+      width: 208px;
+      height: 139px;
+      object-fit: contain;
+    }
+
+    .split-right {
+      position: absolute;
+      left: 314px;
+      top: 0;
+      width: 646px;
+      height: 540px;
+      background: #ffffff;
+    }
+
+    /* Light-Mode Section Banner Layout (Slides 3, 6, 25, 31, 34) */
+    .banner-band {
+      position: absolute;
+      left: 0;
+      top: 111px;
+      width: 960px;
+      height: 288px;
+      background: var(--sky-soft);
+      border-top: 2px solid var(--sky-border);
+      border-bottom: 2px solid var(--sky-border);
+      display: flex;
+      align-items: center;
+    }
+
+    .banner-accent {
+      position: absolute;
+      left: 66px;
+      top: 138px;
+      width: 72px;
+      height: 5px;
+      background: var(--amber);
+      border-radius: 3px;
+    }
+
+    .banner-title {
+      position: absolute;
+      left: 66px;
+      top: 159px;
+      font-size: 66px;
+      font-weight: bold;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .banner-book {
+      position: absolute;
+      left: 555px;
+      top: 150px;
+      width: 302px;
+      height: 201px;
+      object-fit: contain;
+    }
+
+    /* Title & Closing Slide Layout (Slides 1 & 35) */
+    .cover-header {
+      position: absolute;
+      left: 11px;
+      top: 5px;
+      width: 440px;
+      height: 67px;
+      object-fit: contain;
+    }
+
+    .cover-mcta {
+      position: absolute;
+      left: 821px;
+      top: 11px;
+      width: 128px;
+      height: 180px;
+      object-fit: contain;
+    }
+
+    /* Typography Helpers */
+    .u {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 3px;
+    }
+
+    .u-thin {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
+    }
+
+    .u-green {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
+      text-decoration-color: var(--green);
+    }
+
+    .green {
+      color: var(--green);
+    }
+
+    .gray-num {
+      color: var(--gray-num);
+    }
+
+    .italic {
+      font-style: italic;
+    }
+
+    /* Slide-specific exact positioning */
+    .left-title-box {
+      position: absolute;
+      left: 20px;
+      width: 274px;
+      text-align: center;
+      color: var(--navy);
+      font-weight: bold;
+    }
+
+    /* Lists on right pane */
+    .content-item {
+      position: absolute;
+      font-size: 27.8px;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .content-item.green,
+    .green {
+      color: #059669;
+    }
+
+    .bullet-row {
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .bullet-dot {
+      font-family: Arial, sans-serif;
+      width: 36px;
+      flex-shrink: 0;
+    }
+
+    .bullet-o {
+      font-family: "Courier New", Courier, monospace;
+      width: 36px;
+      flex-shrink: 0;
+    }
+
+    /* Floating Prev/Next side arrows in clean light styling */
+    .side-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--slate-900);
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      width: 40px;
+      height: 56px;
+      border-radius: 8px;
+      font-size: 20px;
+      cursor: pointer;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .side-nav:hover:not(:disabled) {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    .side-nav:disabled {
+      opacity: 0.22;
+      cursor: default;
+    }
+
+    .side-prev { left: 12px; }
+    .side-next { right: 12px; }
+
+    @media (max-width: 820px) {
+      .topbar-title, .topbar-badge { display: none; }
+      .slide-select { max-width: 155px; }
+      .side-nav { display: none; }
+    }
+
+    @media print {
+      body { background: #ffffff !important; background-image: none !important; overflow: visible; display: block; }
+      .topbar, .progress-track, .side-nav { display: none !important; }
+      .stage-wrapper { display: block; padding: 0; }
+      .slide-stage { transform: none !important; box-shadow: none; border: none; width: 100%; height: auto; }
+      .slide { display: block !important; page-break-after: always; margin-bottom: 12px; border: 1px solid #cbd5e1; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <a href="index.html#card-2" class="hub-back-link" title="Return to GSEA Adaptation Hub">&larr; Back to Hub</a>
+    <span class="topbar-badge">Area 02 &bull; Slides</span>
+    <div class="topbar-title">ENAC &mdash; MCTA Adaptation Course: Vocabulary</div>
+  </div>
+  <div class="topbar-controls">
+    <button class="nav-btn" id="btnPrev" type="button" onclick="prevSlide()">&#9664; Previous</button>
+    <select class="slide-select" id="slideSelect" onchange="goToSlide(parseInt(this.value, 10))" aria-label="Select slide"></select>
+    <span class="slide-counter" id="slideCounter">1 / 35</span>
+    <button class="nav-btn nav-btn-primary" id="btnNext" type="button" onclick="nextSlide()">Next &#9654;</button>
+    <button class="nav-btn" id="btnPrint" type="button" onclick="window.print()" title="Print slide deck">Print</button>
+    <button class="nav-btn" id="btnFullscreen" type="button" onclick="togglePresentationFullscreen()" title="Toggle Fullscreen (F)">Fullscreen</button>
+  </div>
+</div>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+<div class="stage-wrapper" id="stageWrapper">
+  <button class="side-nav side-prev" id="sidePrev" type="button" onclick="prevSlide()" title="Previous slide">&#10094;</button>
+  <button class="side-nav side-next" id="sideNext" type="button" onclick="nextSlide()" title="Next slide">&#10095;</button>
+
+  <div class="slide-stage" id="slideStage">
+
+    <!-- SLIDE 1 -->
+    <section class="slide active" data-title="1. Vocabulary (Title)">
+      <img src="images/vocab/enac_header.png" alt="ENAC Subdivision LH/LAN The Languages Department" class="cover-header">
+      <img src="images/vocab/mcta_logo.png" alt="MCTA" class="cover-mcta">
+      <img src="images/vocab/vocab_book.png" alt="Vocabulary" style="position:absolute; left:300px; top:157px; width:360px; height:240px; object-fit:contain;">
+      <div style="position:absolute; left:355px; top:415px; font-size:44.3px; font-weight:bold; color:var(--navy);">Vocabulary</div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide" data-title="2. Objectives">
+      <div class="split-left">
+        <div class="left-title-box" style="top:77px; font-size:36.1px;">Objectives</div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <div class="content-item" style="left:109px; top:82px; font-weight:bold;">
+          1. techniques for <span class="u">acquiring</span><br>vocabulary
+        </div>
+        <div class="content-item" style="left:113px; top:195px; font-weight:bold;">
+          2. help you become <span class="u">actively</span><br><span class="u">involved</span> in vocabulary learning
+        </div>
+        <div class="content-item" style="left:112px; top:303px; font-weight:bold;">
+          3. techniques for <span class="u">remembering</span><br>vocabulary
+        </div>
+        <div class="content-item" style="left:110px; top:413px; font-weight:bold;">
+          4. vocabulary <span class="u">materials</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide" data-title="3. Introduction">
+      <div class="banner-band"></div>
+      <div class="banner-accent"></div>
+      <div class="banner-title">Introduction</div>
+      <img src="images/vocab/vocab_book.png" alt="" class="banner-book">
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide" data-title="4. What does the word &quot;Vocabulary&quot; mean?">
+      <div class="split-left" style="width:477px;">
+        <div style="position:absolute; left:66px; top:174px; font-size:39.8px; font-weight:bold; color:var(--navy); line-height:1.15;">
+          What does<br>the word<br>"Vocabulary"<br>mean?
+        </div>
+      </div>
+      <div class="split-right" style="left:477px; width:483px;">
+        <img src="images/vocab/vocab_book.png" alt="" style="position:absolute; left:65px; top:150px; width:360px; height:240px; object-fit:contain;">
+      </div>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide" data-title="5. Definition of Vocabulary">
+      <div class="split-left" style="width:477px;">
+        <div style="position:absolute; left:66px; top:174px; font-size:39.8px; font-weight:bold; color:var(--navy); line-height:1.15;">
+          What does<br>the word<br>"Vocabulary"<br>mean?
+        </div>
+      </div>
+      <div class="split-right" style="left:477px; width:483px;">
+        <div style="position:absolute; left:49px; top:171px; font-size:27.8px; color:var(--navy);">
+          "A <span class="u-thin">range</span> of words known to
+        </div>
+        <div style="position:absolute; left:149px; top:228px; font-size:27.8px; color:var(--navy);">
+          an individual"
+        </div>
+        <div style="position:absolute; left:56px; top:291px; font-size:27.8px; color:var(--navy);">
+          (Oxford Concise Dictionary)
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6 -->
+    <section class="slide" data-title="6. Advice">
+      <div class="banner-band"></div>
+      <div class="banner-accent"></div>
+      <div class="banner-title">Advice</div>
+      <img src="images/vocab/vocab_book.png" alt="" class="banner-book">
+    </section>
+
+    <!-- SLIDE 7 -->
+    <section class="slide" data-title="7. When you learn new vocabulary">
+      <div class="split-left">
+        <div class="left-title-box" style="top:77px; font-size:36.1px;">Advice</div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <div class="content-item" style="left:63px; top:73px; font-weight:bold;">When you learn new vocabulary:</div>
+        <div class="content-item" style="left:63px; top:163px;"><span class="gray-num">1.</span> Learn related words and phrases</div>
+        <div class="content-item" style="left:63px; top:230px;"><span class="gray-num">2.</span> Learn how it is pronounced</div>
+        <div class="content-item" style="left:63px; top:298px;"><span class="gray-num">3.</span> Learn collocations</div>
+        <div class="content-item" style="left:63px; top:364px;"><span class="gray-num">4.</span> Note grammatical characteristics</div>
+        <div class="content-item" style="left:63px; top:432px;"><span class="gray-num">5.</span> See words in context</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8 -->
+    <section class="slide" data-title="8. Related Words &amp; Phrases: Hand - expand!">
+      <div class="split-left">
+        <div class="left-title-box" style="top:49px; font-size:27.8px; font-weight:normal; line-height:2.4;">
+          Related Words<br>&amp; Phrases
+        </div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <div class="content-item" style="left:110px; top:127px;">
+          Hand - <span class="italic">expand!</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9 -->
+    <section class="slide" data-title="9. Related Words &amp; Phrases: Hand">
+      <div class="split-left">
+        <div class="left-title-box" style="top:49px; font-size:27.8px; font-weight:normal; line-height:2.4;">
+          Related Words<br>&amp; Phrases
+        </div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <div class="content-item" style="left:110px; top:127px;">Hand</div>
+        <div class="content-item bullet-row" style="left:110px; top:195px;"><span class="bullet-dot">&bull;</span><span>Handshake</span></div>
+        <div class="content-item bullet-row" style="left:110px; top:262px;"><span class="bullet-dot">&bull;</span><span>To shake hands</span></div>
+        <div class="content-item bullet-row" style="left:110px; top:329px;"><span class="bullet-dot">&bull;</span><span>A golden handshake</span></div>
+        <div class="content-item bullet-row" style="left:110px; top:397px;"><span class="bullet-dot">&bull;</span><span>To have the upper hand</span></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10 -->
+    <section class="slide" data-title="10. Related Words &amp; Phrases: Draught &ndash; expand!">
+      <div class="split-left">
+        <div class="left-title-box" style="top:49px; font-size:27.8px; font-weight:normal; line-height:2.4;">
+          Related Words<br>&amp; Phrases
+        </div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <div class="content-item" style="left:90px; top:89px;">
+          Draught &ndash; <span class="italic">expand!</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11 -->
+    <section class="slide" data-title="11. Related Words &amp; Phrases: Draught">
+      <div class="split-left">
+        <div class="left-title-box" style="top:49px; font-size:27.8px; font-weight:normal; line-height:2.4;">
+          Related Words<br>&amp; Phrases
+        </div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <div class="content-item" style="left:90px; top:89px;">Draught</div>
+        <div class="content-item bullet-row" style="left:90px; top:156px;"><span class="bullet-dot">&bull;</span><span>draught (pron) not DROUGHT !</span></div>
+        <div class="content-item bullet-row" style="left:90px; top:223px;"><span class="bullet-dot">&bull;</span><span>Draft (USA)</span></div>
+        <div class="content-item bullet-row" style="left:90px; top:291px;"><span class="bullet-dot">&bull;</span><span>Updraught, Downdraught</span></div>
+        <div class="content-item bullet-row" style="left:90px; top:358px;"><span class="bullet-dot">&bull;</span><span>Backdraught</span></div>
+        <div class="content-item bullet-row" style="left:90px; top:425px;"><span class="bullet-dot">&bull;</span><span>A draught of beer</span></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12 -->
+    <section class="slide" data-title="12. Related Words &amp; Phrases: Bound &ndash; expand!">
+      <div class="split-left">
+        <div class="left-title-box" style="top:49px; font-size:27.8px; font-weight:normal; line-height:2.4;">
+          Related Words<br>&amp; Phrases
+        </div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <div class="content-item" style="left:114px; top:55px;">
+          Bound &ndash; <span class="italic">expand!</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 13 -->
+    <section class="slide" data-title="13. Related Words &amp; Phrases: Bound">
+      <div class="split-left">
+        <div class="left-title-box" style="top:49px; font-size:27.8px; font-weight:normal; line-height:2.4;">
+          Related Words<br>&amp; Phrases
+        </div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <div class="content-item" style="left:114px; top:55px;">Bound</div>
+        <div class="content-item bullet-row" style="left:114px; top:122px;"><span class="bullet-dot">&bull;</span><span>Inbound</span></div>
+        <div class="content-item bullet-row" style="left:114px; top:189px;"><span class="bullet-dot">&bull;</span><span>Outbound</span></div>
+        <div class="content-item bullet-row" style="left:114px; top:257px;"><span class="bullet-dot">&bull;</span><span>Northbound</span></div>
+        <div class="content-item bullet-row" style="left:114px; top:324px;"><span class="bullet-dot">&bull;</span><span>Snowbound, Fogbound</span></div>
+        <div class="content-item bullet-row" style="left:114px; top:391px;"><span class="bullet-dot">&bull;</span><span>I am bound for Dublin</span></div>
+        <div class="content-item bullet-row" style="left:114px; top:459px;"><span class="bullet-dot">&bull;</span><span>He is bound to go...</span></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 14 -->
+    <section class="slide" data-title="14. How it is pronounced (Prompt)">
+      <div class="split-left">
+        <div class="left-title-box" style="top:35px; font-size:36.1px; line-height:1.1;">
+          How<br>it is<br>pronounced
+        </div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <div class="content-item" style="left:106px; top:133px;">1. comb / bomb / tomb</div>
+        <div class="content-item" style="left:106px; top:200px;">2. so / sew /sow</div>
+        <div class="content-item" style="left:106px; top:267px;">3. row / row / row</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 15 -->
+    <section class="slide" data-title="15. How it is pronounced (IPA)">
+      <div class="split-left">
+        <div class="left-title-box" style="top:35px; font-size:36.1px; line-height:1.1;">
+          How<br>it is<br>pronounced
+        </div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <div class="content-item" style="left:108px; top:133px;">1. comb / bomb / tomb</div>
+        <div class="content-item green" style="left:140px; top:200px;">/&#712;k&#601;&#650;m/ /&#712;b&#594;m/ /&#712;tu&#720;m/ (UK)</div>
+        <div class="content-item" style="left:108px; top:267px;">2. so / sew /sow</div>
+        <div class="content-item green" style="left:147px; top:335px;">/&#712;s&#601;&#650;/ /&#712;s&#601;&#650;/ /&#712;s&#601;&#650;/ (UK)</div>
+        <div class="content-item" style="left:108px; top:402px;">3. a row / a row / to row</div>
+        <div class="content-item green" style="left:137px; top:446px;">/&#712;ra&#650;/ &nbsp; /&#712;r&#601;&#650;/ (of seats) /&#712;r&#601;&#650;/ (UK)</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 16 -->
+    <section class="slide" data-title="16. Learn Collocations (Prompt)">
+      <div class="split-left">
+        <div class="left-title-box" style="top:38px; font-size:36.1px; line-height:1.1;">
+          Learn<br>Collocations
+        </div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <div class="content-item" style="left:80px; top:132px;">1. A ----------------- thinker</div>
+        <div class="content-item" style="left:80px; top:216px;">2. A ------------------- smoker</div>
+        <div class="content-item" style="left:80px; top:300px;">3. To -------------------- a promise</div>
+        <div class="content-item" style="left:80px; top:384px;">4. A ---------------- of flowers</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 17 -->
+    <section class="slide" data-title="17. Learn Collocations (Answers)">
+      <div class="split-left">
+        <div class="left-title-box" style="top:38px; font-size:36.1px; line-height:1.1;">
+          Learn<br>Collocations
+        </div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <div class="content-item" style="left:80px; top:132px;">
+          1. A <span class="green u-green">quick</span> thinker
+        </div>
+        <div class="content-item" style="left:80px; top:216px;">
+          2. A <span class="green u-green">heavy / chain</span> smoker
+        </div>
+        <div class="content-item" style="left:80px; top:300px;">
+          3. To <span class="green u-green">break</span> a promise
+        </div>
+        <div class="content-item" style="left:80px; top:384px;">
+          4. A <span class="green u-green">bunch</span> of flowers <span style="color:var(--gray-note);">(/keys...)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 18 -->
+    <section class="slide" data-title="18. Grammatical Characteristics">
+      <div class="split-left">
+        <div class="left-title-box" style="top:49px; font-size:30.8px; line-height:1.15;">
+          Grammatical<br>Characteristics
+        </div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <div class="content-item" style="left:106px; top:76px;">What do these have in common?</div>
+        <div class="content-item bullet-row" style="left:106px; top:166px;"><span class="bullet-dot" style="width:40px;">&bull;</span><span>information</span></div>
+        <div class="content-item bullet-row" style="left:106px; top:233px;"><span class="bullet-dot" style="width:40px;">&bull;</span><span>equipment</span></div>
+        <div class="content-item bullet-row" style="left:106px; top:301px;"><span class="bullet-dot" style="width:40px;">&bull;</span><span>damage</span></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 19 -->
+    <section class="slide" data-title="19. Organise your Learning (Methods)">
+      <div class="split-left">
+        <div class="left-title-box" style="top:40px; font-size:36.1px; line-height:1.1;">
+          Organise<br>your<br>Learning
+        </div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <div class="content-item" style="left:103px; top:121px;"><span class="gray-num">1.</span> Notebooks</div>
+        <div class="content-item" style="left:103px; top:223px;"><span class="gray-num">2.</span> Computer files</div>
+        <div class="content-item" style="left:103px; top:323px;"><span class="gray-num">3.</span> Stick-it notes</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 20 -->
+    <section class="slide" data-title="20. Organise your Learning (Translating lists)">
+      <div class="split-left">
+        <div class="left-title-box" style="top:40px; font-size:36.1px; line-height:1.1;">
+          Organise<br>your<br>Learning
+        </div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <div class="content-item" style="left:87px; top:98px;">Just translating lists is NOT enough</div>
+        <div class="content-item bullet-row" style="left:87px; top:175px;"><span class="bullet-o">o</span><span>leaves the word isolated !</span></div>
+        <div class="content-item bullet-row" style="left:87px; top:226px;"><span class="bullet-o">o</span><span>does not help expand</span></div>
+        <div class="content-item bullet-row" style="left:87px; top:276px;"><span class="bullet-o">o</span><span>does not help memory</span></div>
+        <div class="content-item bullet-row" style="left:87px; top:327px;"><span class="bullet-o">o</span><span>too much Mother tongue<br>inteference</span></div>
+        <div class="content-item bullet-row" style="left:87px; top:427px;"><span class="bullet-o">o</span><span>remain in a Mother Tongue<br>mindframe</span></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 21 -->
+    <section class="slide" data-title="21. Organise your Learning (Visual Techniques)">
+      <div class="split-left">
+        <div class="left-title-box" style="top:40px; font-size:36.1px; line-height:1.1;">
+          Organise<br>your<br>Learning
+        </div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <div class="content-item" style="left:87px; top:75px;">Visual Techniques</div>
+        <div class="content-item" style="left:87px; top:142px;">1. Diagrams</div>
+        <div class="content-item" style="left:87px; top:210px;">2. Pictures</div>
+        <div class="content-item" style="left:87px; top:277px;">3. Draw the new word</div>
+        <div class="content-item" style="left:87px; top:344px;">4. Word trees</div>
+        <div class="content-item" style="left:87px; top:412px;">5. Word forks</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 22 -->
+    <section class="slide" data-title="22. Visual Techniques: Word Tree (Furniture)">
+      <div class="split-left">
+        <div class="left-title-box" style="top:40px; font-size:36.1px; line-height:1.1;">
+          Organise<br>your<br>Learning
+        </div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <img src="images/vocab/word_tree_furniture.png" alt="Furniture word tree: Living room (Couch, Bookcase), Bedroom (Lamp, Wardrobe), Kitchen (Microwave, Dishwasher)" style="position:absolute; left:5px; top:50px; width:635px; height:423px; object-fit:contain;">
+      </div>
+    </section>
+
+    <!-- SLIDE 23 -->
+    <section class="slide" data-title="23. Visual Techniques: Word Fork (WINDOW)">
+      <div class="split-left">
+        <div class="left-title-box" style="top:40px; font-size:36.1px; line-height:1.1;">
+          Organise<br>your<br>Learning
+        </div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <img src="images/vocab/word_fork_window.png" alt="WINDOW word fork: Blind, Curtain, Pane, Ledge, Sill" style="position:absolute; left:-25px; top:14px; width:660px; height:496px; object-fit:contain;">
+      </div>
+    </section>
+
+    <!-- SLIDE 24 -->
+    <section class="slide" data-title="24. Visual Techniques: Airplane Parts">
+      <div class="split-left">
+        <div class="left-title-box" style="top:40px; font-size:36.1px; line-height:1.1;">
+          Organise<br>your<br>Learning
+        </div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <img src="images/vocab/airplane_parts.png" alt="Airplane Parts diagram: Vertical Stabilizer, Rudder, Horizontal Stabilizer, Wing, Jet Engine, Cockpit, Fuselage (Body), Slats, Spoiler, Aileron, Flaps, Elevator" style="position:absolute; left:16px; top:52px; width:605px; height:433px; object-fit:contain;">
+      </div>
+    </section>
+
+    <!-- SLIDE 25 -->
+    <section class="slide" data-title="25. Remembering">
+      <div class="banner-band"></div>
+      <div class="banner-accent"></div>
+      <div class="banner-title">Remembering</div>
+      <img src="images/vocab/vocab_book.png" alt="" class="banner-book">
+    </section>
+
+    <!-- SLIDE 26 -->
+    <section class="slide" data-title="26. Mnemonic devices (Prompt)">
+      <div class="split-left">
+        <div class="left-title-box" style="top:113px; font-size:30.8px;">Remembering</div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <div class="content-item" style="left:76px; top:80px; font-size:24px;">Mnemonic devices</div>
+        <div class="content-item" style="left:76px; top:151px; font-size:24px;">1. Four aerodynamic forces ?</div>
+        <div class="content-item" style="left:76px; top:259px; font-size:24px;">2. LEFT and RIGHT (Avi)</div>
+        <div class="content-item" style="left:76px; top:367px; font-size:24px;">3. Fuselage or airframe ?</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 27 -->
+    <section class="slide" data-title="27. Mnemonic devices (Answers)">
+      <div class="split-left">
+        <div class="left-title-box" style="top:113px; font-size:30.8px;">Remembering</div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <div class="content-item" style="left:76px; top:31px; font-size:24px;">Mnemonic devices</div>
+
+        <div class="content-item" style="left:76px; top:102px; font-size:24px;">1. Four aerodynamic forces ?</div>
+        <div class="content-item green" style="left:76px; top:138px; font-size:24px; display:flex;">
+          <span style="font-family:'Courier New',monospace; width:70px; flex-shrink:0;">o</span><span>The Dog Likes Water</span>
+        </div>
+        <div class="content-item green" style="left:76px; top:174px; font-size:24px; display:flex;">
+          <span style="font-family:'Courier New',monospace; width:70px; flex-shrink:0;">o</span><span>Trust/ drag/ lift /weight</span>
+        </div>
+
+        <div class="content-item" style="left:76px; top:246px; font-size:24px;">2. LEFT and RIGHT (Avi)</div>
+        <div class="content-item green" style="left:76px; top:282px; font-size:24px; display:flex;">
+          <span style="font-family:'Courier New',monospace; width:70px; flex-shrink:0;">o</span><span>PORT = LEFT (4 letters)</span>
+        </div>
+        <div class="content-item green" style="left:76px; top:318px; font-size:24px; display:flex;">
+          <span style="font-family:'Courier New',monospace; width:70px; flex-shrink:0;">o</span><span>STARBOARD = RIGHT</span>
+        </div>
+
+        <div class="content-item" style="left:76px; top:390px; font-size:24px;">3. Fuselage or airframe ?</div>
+        <div class="content-item green" style="left:76px; top:426px; font-size:24px; display:flex; line-height:1.15;">
+          <span style="font-family:'Courier New',monospace; width:36px; flex-shrink:0;">o</span><span>Fuselage like &laquo; fus&eacute;e &raquo; en fran&ccedil;ais which<br>loses its wings after takeoff !</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 28 -->
+    <section class="slide" data-title="28. Remembering (Tools)">
+      <div class="split-left">
+        <div class="left-title-box" style="top:113px; font-size:30.8px;">Remembering</div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <div class="content-item bullet-row" style="left:103px; top:129px;"><span class="bullet-dot gray-num">&bull;</span><span>Flash cards</span></div>
+        <div class="content-item bullet-row" style="left:103px; top:206px;"><span class="bullet-dot gray-num">&bull;</span><span>MP3 files</span></div>
+        <div class="content-item bullet-row" style="left:103px; top:283px;"><span class="bullet-dot gray-num">&bull;</span><span>Stick-it notes</span></div>
+        <div class="content-item bullet-row" style="left:103px; top:360px;"><span class="bullet-dot gray-num">&bull;</span><span>Crossword puzzles</span></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 29 -->
+    <section class="slide" data-title="29. Remembering (Habits)">
+      <div class="split-left">
+        <div class="left-title-box" style="top:113px; font-size:30.8px;">Remembering</div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <div class="content-item bullet-row" style="left:52px; top:96px; line-height:1.12;">
+          <span class="bullet-dot gray-num">&bull;</span>
+          <span>Have new words with you<br>wherever you go using any spare<br>time to revise</span>
+        </div>
+        <div class="content-item bullet-row" style="left:52px; top:237px; line-height:1.12;">
+          <span class="bullet-dot">&bull;</span>
+          <span>Create sentences with words<br>directly relating to you</span>
+        </div>
+        <div class="content-item bullet-row" style="left:52px; top:348px; line-height:1.12;">
+          <span class="bullet-dot">&bull;</span>
+          <span>Bring your list of words to class<br>and do group activities using them</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 30 -->
+    <section class="slide" data-title="30. Personalized Context">
+      <div class="split-left">
+        <div class="left-title-box" style="top:79px; font-size:30.8px; line-height:1.12;">
+          Personalized<br>Context
+        </div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <div class="content-item" style="left:53px; top:29px; font-size:15.8px;"><span class="gray-num">1.</span> To sit /take an exam</div>
+        <div class="content-item" style="left:53px; top:56px; font-size:15.8px;">2. To pass or suceed an exam</div>
+        <div class="content-item" style="left:53px; top:84px; font-size:15.8px;">3. To do a degree</div>
+        <div class="content-item" style="left:53px; top:111px; font-size:15.8px;">4. Preparatory School</div>
+        <div class="content-item" style="left:53px; top:138px; font-size:15.8px;">5. Competitive Exam</div>
+        <div class="content-item" style="left:53px; top:165px; font-size:15.8px;">6. A Training Course</div>
+
+        <div class="content-item" style="left:53px; top:221px; font-size:15.8px; line-height:1.15;">
+          I s----------------- my A&rsquo; Levels in 2021 and when I learned that I<br>
+          had p--------------------.
+        </div>
+
+        <div class="content-item" style="left:53px; top:292px; font-size:15.8px; line-height:1.15;">
+          I decided to e----------------------- at my local university where I<br>
+          did a three year d---------------- course in Maths.
+        </div>
+
+        <div class="content-item" style="left:53px; top:364px; font-size:15.8px; line-height:1.15;">
+          My sister did three years p---------------------- school before<br>
+          coming to the ENAC. At the end of the three years she t----------<br>
+          ----- the c--------------------- Exam for entrance to the ENAC<br>
+          and &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; s----------.
+        </div>
+
+        <div class="content-item" style="left:58.5px; top:471px; font-size:15.8px;">
+          The t------------------- at the ENAC will take three years
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 31 -->
+    <section class="slide" data-title="31. Materials">
+      <div class="banner-band"></div>
+      <div class="banner-accent"></div>
+      <div class="banner-title">Materials</div>
+      <img src="images/vocab/vocab_book.png" alt="" class="banner-book">
+    </section>
+
+    <!-- SLIDE 32 -->
+    <section class="slide" data-title="32. Books">
+      <div class="split-left">
+        <div class="left-title-box" style="top:104px; font-size:36.1px;">Books</div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <div class="content-item bullet-row" style="left:101px; top:172px;"><span class="bullet-dot gray-num">&bull;</span><span>English in Use</span></div>
+        <div class="content-item bullet-row" style="left:101px; top:253px;"><span class="bullet-dot gray-num">&bull;</span><span>A Way with Words</span></div>
+        <div class="content-item bullet-row" style="left:101px; top:333px;"><span class="bullet-dot gray-num">&bull;</span><span>Cobuild Collocations</span></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 33 -->
+    <section class="slide" data-title="33. Websites">
+      <div class="split-left">
+        <div class="left-title-box" style="top:100px; font-size:39.8px;">Websites</div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <div class="content-item bullet-row" style="left:101px; top:92px; line-height:1.12;">
+          <span class="bullet-dot gray-num" style="width:23px;">&bull;</span>
+          <a href="https://www.merriam-webster.com/word-of-the-day" target="_blank" rel="noopener noreferrer" style="color:var(--dark-blue); text-decoration:underline; text-underline-offset:3px;">https://www.merriam-<br>webster.com/word-of-the-day</a>
+        </div>
+        <div class="content-item bullet-row" style="left:101px; top:163px;">
+          <span class="bullet-dot gray-num" style="width:23px;">&bull;</span>
+          <a href="http://www.manythings.org" target="_blank" rel="noopener noreferrer" style="color:var(--navy); text-decoration:underline; text-underline-offset:3px;">www.manythings.org</a>
+        </div>
+        <div class="content-item bullet-row" style="left:101px; top:244px;">
+          <span class="bullet-dot" style="width:23px;">&bull;</span>
+          <a href="https://www.breakingnewsenglish.com" target="_blank" rel="noopener noreferrer" style="color:var(--navy); text-decoration:underline; text-underline-offset:3px;">www.breakingnewsenglish.com</a>
+        </div>
+        <div class="content-item bullet-row" style="left:101px; top:324px; line-height:1.12;">
+          <span class="bullet-dot" style="width:23px;">&bull;</span>
+          <a href="http://www.bbc.co.uk/worldservice/learningenglish/quizzes/quiznet/quiznet_archive.shtml" target="_blank" rel="noopener noreferrer" style="color:var(--navy); text-decoration:underline; text-underline-offset:3px;">http://www.bbc.co.uk/worldservice<br>/learningenglish/quizzes/quiznet/qu<br>iznet_archive.shtml</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 34 -->
+    <section class="slide" data-title="34. Questions ?">
+      <div class="banner-band"></div>
+      <div class="banner-accent"></div>
+      <div class="banner-title">Questions</div>
+      <div style="position:absolute; left:672px; top:270px; width:196px; height:246px; background:var(--sky); border-radius: 10px; box-shadow: 0 8px 24px rgba(2, 132, 199, 0.2); display:flex; align-items:center; justify-content:center; color:#ffffff; font-size:173.5px; line-height:1;">?</div>
+    </section>
+
+    <!-- SLIDE 35 -->
+    <section class="slide" data-title="35. Thank-you!">
+      <img src="images/vocab/enac_header.png" alt="ENAC Subdivision LH/LAN The Languages Department" class="cover-header">
+      <img src="images/vocab/mcta_logo.png" alt="MCTA" class="cover-mcta">
+      <div style="position:absolute; left:351px; top:171px; font-size:39.8px; font-weight:bold; color:var(--navy);">Thank-you!</div>
+      <div style="position:absolute; left:283px; top:243px; font-size:39.8px; font-weight:bold; color:var(--navy);">Welcome to ENAC</div>
+      <div style="position:absolute; left:148px; top:315px; font-size:39.8px; font-weight:bold; color:var(--navy);">&amp; enjoy the Adaptation Course</div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+  try {
+    if (window.self !== window.top) {
+      document.body.classList.add('in-iframe');
+    }
+  } catch (e) {
+    document.body.classList.add('in-iframe');
+  }
+
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var totalSlides = slides.length;
+  var currentIndex = 0;
+
+  var selectEl = document.getElementById('slideSelect');
+  slides.forEach(function (s, idx) {
+    var opt = document.createElement('option');
+    opt.value = idx;
+    opt.textContent = s.getAttribute('data-title') || ('Slide ' + (idx + 1));
+    selectEl.appendChild(opt);
+  });
+
+  function updateScale() {
+    var wrapper = document.getElementById('stageWrapper');
+    var stage = document.getElementById('slideStage');
+    var availW = wrapper.clientWidth - 116;
+    var availH = wrapper.clientHeight - 28;
+    if (availW < 320) availW = wrapper.clientWidth - 20;
+    var scale = Math.min(availW / 960, availH / 540, 1.45);
+    if (scale < 0.25) scale = 0.25;
+    stage.style.transform = 'scale(' + scale.toFixed(4) + ')';
+  }
+
+  function goToSlide(idx) {
+    if (idx < 0 || idx >= totalSlides) return;
+    slides[currentIndex].classList.remove('active');
+    currentIndex = idx;
+    slides[currentIndex].classList.add('active');
+
+    selectEl.value = String(currentIndex);
+    document.getElementById('slideCounter').textContent = (currentIndex + 1) + ' / ' + totalSlides;
+    document.getElementById('progressFill').style.width = (((currentIndex + 1) / totalSlides) * 100).toFixed(2) + '%';
+
+    var isFirst = currentIndex === 0;
+    var isLast = currentIndex === totalSlides - 1;
+    document.getElementById('btnPrev').disabled = isFirst;
+    document.getElementById('sidePrev').disabled = isFirst;
+    document.getElementById('btnNext').disabled = isLast;
+    document.getElementById('sideNext').disabled = isLast;
+
+    try {
+      sessionStorage.setItem('gsea_adapt_vocab_slide', String(currentIndex));
+    } catch (e) {}
+  }
+
+  function nextSlide() {
+    if (currentIndex < totalSlides - 1) goToSlide(currentIndex + 1);
+  }
+
+  function prevSlide() {
+    if (currentIndex > 0) goToSlide(currentIndex - 1);
+  }
+
+  function togglePresentationFullscreen() {
+    var docEl = document.documentElement;
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+      if (docEl.requestFullscreen) docEl.requestFullscreen();
+      else if (docEl.webkitRequestFullscreen) docEl.webkitRequestFullscreen();
+    } else {
+      if (document.exitFullscreen) document.exitFullscreen();
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    }
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.target && (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+      e.preventDefault();
+      nextSlide();
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      prevSlide();
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      goToSlide(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      goToSlide(totalSlides - 1);
+    } else if (e.key === 'f' || e.key === 'F') {
+      e.preventDefault();
+      togglePresentationFullscreen();
+    }
+  });
+
+  var touchStartX = null;
+  document.addEventListener('touchstart', function (e) {
+    if (e.changedTouches && e.changedTouches.length === 1) {
+      touchStartX = e.changedTouches[0].clientX;
+    }
+  }, { passive: true });
+
+  document.addEventListener('touchend', function (e) {
+    if (touchStartX === null || !e.changedTouches || e.changedTouches.length !== 1) return;
+    var dx = e.changedTouches[0].clientX - touchStartX;
+    touchStartX = null;
+    if (Math.abs(dx) > 48) {
+      if (dx < 0) nextSlide();
+      else prevSlide();
+    }
+  }, { passive: true });
+
+  window.addEventListener('resize', updateScale);
+  window.addEventListener('load', function () {
+    updateScale();
+    try {
+      var hashMatch = window.location.hash.match(/slide-?(\d+)/i);
+      if (hashMatch) {
+        var idx = parseInt(hashMatch[1], 10) - 1;
+        if (!isNaN(idx) && idx >= 0 && idx < totalSlides) {
+          goToSlide(idx);
+          return;
+        }
+      }
+      var saved = sessionStorage.getItem('gsea_adapt_vocab_slide');
+      if (saved !== null) {
+        var savedIdx = parseInt(saved, 10);
+        if (!isNaN(savedIdx) && savedIdx >= 0 && savedIdx < totalSlides) {
+          goToSlide(savedIdx);
+          return;
+        }
+      }
+    } catch (e) {}
+    goToSlide(0);
+  });
+</script>
+</body>
+</html>

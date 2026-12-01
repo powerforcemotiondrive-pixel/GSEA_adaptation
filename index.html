@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--
+    ==========================================================================
+    ENAC GSEA Adaptation Course & SCORM System
+    © 2026 Phil PARRIS. All Rights Reserved.
+    Author & Pedagogical Architect: Phil PARRIS (Département LH / LAN)
+    Protected under the French Intellectual Property Code (Articles L.111-1 & L.121-1).
+    Strictly licensed for official ENAC GSEA training. Unauthorized copying,
+    derivative modification, extraction, or removal of attribution is prohibited.
+    ==========================================================================
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="author" content="Phil PARRIS">
+  <meta name="creator" content="Phil PARRIS (ENAC LH/LAN)">
+  <meta name="copyright" content="© 2026 Phil PARRIS. All Rights Reserved.">
+  <title>GSEA Adaptation Course - Areas of Study</title>
+  <link rel="stylesheet" href="output.css">
+  <style>
+    /* Signature Precision CAD Micro-Grid (Deck Header & Footer only) */
+    .textured-surface,
+    #deck-header {
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.18) 0%, transparent 75%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(0, 0, 0, 0.16) 100%) !important;
+      background-size: 100% 100%, 16px 16px, 16px 16px, 100% 100% !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 -1px 0 rgba(0, 0, 0, 0.3) !important;
+    }
+
+    button,
+    a[role="button"],
+    #action-links-container a,
+    #action-links-container button,
+    #prev-btn,
+    #next-btn,
+    #deck-icon-box,
+    #counter-badge {
+      background-image: none !important;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 767px) {
+      #deck-fullscreen-btn {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .mobile-hide {
+        display: none !important;
+      }
+      #action-dock {
+        justify-content: flex-start !important;
+      }
+    }
+
+    @keyframes deckFadeIn {
+      from { opacity: 0.5; }
+      to { opacity: 1; }
+    }
+    .deck-card-fade {
+      animation: deckFadeIn 160ms ease-out forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .deck-card-fade {
+        animation: none !important;
+      }
+    }
+
+    body {
+      background-image: radial-gradient(rgba(0, 0, 0, 0.085) 1.25px, transparent 1.25px);
+      background-size: 20px 20px;
+      transition: background-color 0.4s ease;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .skill-tile {
+      transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .skill-tile .skill-word {
+      color: var(--skills-color, #0f172a);
+      transition: color 0.15s ease;
+    }
+    .skill-tile:hover {
+      background-color: #ffffff;
+      border-color: #cbd5e1;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    }
+    .skill-tile:hover .skill-word {
+      color: var(--skills-accent, #d97706);
+    }
+
+    #deck-modal-drawer {
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #resource-modal-backdrop {
+      transition: opacity 0.28s ease;
+    }
+
+    .flight-strip-card {
+      transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+                  background-color 0.16s ease,
+                  border-color 0.16s ease,
+                  box-shadow 0.16s ease,
+                  color 0.16s ease;
+      will-change: transform;
+    }
+  </style>
+</head>
+<body class="bg-canvas-adaptation min-h-screen flex items-center justify-center" style="background-color: #f1f5f9;">
+
+  <div class="w-[98%] sm:w-[95%] lg:w-[90%] max-w-[1350px] mx-auto px-2 sm:px-4 py-3 font-sans">
+    <!-- Main Deck Container -->
+    <div class="moodle-deck-canvas bg-white rounded-2xl shadow-card-adaptation border border-slate-300 flex flex-col overflow-hidden">
+
+      <!-- Header bar -->
+      <header id="deck-header" class="textured-surface bg-[#1e293b] text-white px-4 py-4 sm:px-6 sm:py-5 flex flex-wrap items-center justify-between gap-3 border-b border-[#0f172a] shrink-0 relative overflow-hidden">
+        <div id="deck-header-info" class="flex items-center space-x-3 sm:space-x-4">
+          <div id="deck-icon-box" class="bg-[#d97706] p-2.5 rounded-lg text-white shadow-md flex items-center justify-center">
+            <svg width="20" height="20" style="width: 20px; height: 20px;" class="w-5 h-5 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col justify-center min-h-[40px] max-h-[40px] overflow-hidden">
+            <h1 id="deck-main-title" class="text-[13.5px] sm:text-[15px] font-semibold text-white tracking-wide uppercase leading-[19px] truncate">GSEA ADAPTATION COURSE</h1>
+            <p id="deck-subtitle" class="text-[11.5px] sm:text-[12px] font-medium leading-[16px] truncate text-amber-100 mt-0.5">English Language Foundation &bull; 6 Areas of Study</p>
+          </div>
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="flex items-center space-x-2">
+          <span id="counter-badge" class="text-xs font-medium text-white bg-[#0f172a] px-2.5 py-1 rounded-md border border-[#090d16] mr-1 shadow-md">1 of 6</span>
+          <button id="prev-btn" class="flex items-center space-x-1 bg-[#0f172a] hover:bg-[#090d16] text-slate-100 px-3 py-1.5 rounded-lg font-semibold text-xs transition-all border border-[#090d16] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer shadow-xs hover:shadow-sm hover:-translate-y-[1px] active:translate-y-0" type="button">
+            <span class="pointer-events-none">Previous</span>
+          </button>
+          <button id="next-btn" class="flex items-center space-x-1 bg-[#d97706] hover:bg-[#b45309] text-white px-3.5 py-1.5 rounded-lg font-semibold text-xs transition-all shadow-xs hover:shadow-sm disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer hover:-translate-y-[1px] active:translate-y-0" type="button">
+            <span class="pointer-events-none">Next</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Flight Deck Ribbon (Streamlined: No Tracks, No Modules) -->
+      <nav id="flight-deck-ribbon" class="bg-[#0f172a] text-white px-3 sm:px-5 py-1.5 sm:py-2 border-b border-[#090d16] flex items-center justify-between gap-2 shrink-0 z-10 overflow-x-auto no-scrollbar">
+        <div class="flex-1 flex items-center justify-start gap-2 min-w-fit">
+          <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-300 bg-black/35 px-2.5 py-0.5 rounded-md border border-white/10">6 Areas of Study</span>
+        </div>
+
+        <div class="flex items-center justify-center shrink-0 px-2 mobile-hide">
+          <a id="promo-callsign-badge"
+             href="https://e-campus.enac.fr"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/45 border border-amber-500/40 shadow-inner transition-all duration-300 select-none group cursor-pointer hover:border-amber-400 hover:bg-black/60 hover:-translate-y-[1px] no-underline"
+             title="Return to ENAC e-Campus (https://e-campus.enac.fr) ↗">
+            <span id="promo-badge-dot" class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+            <span id="promo-badge-text" class="text-[10px] sm:text-[11px] font-mono font-black tracking-wider text-slate-100 uppercase group-hover:text-white">GSEA ADAPTATION</span>
+            <svg class="w-2.5 h-2.5 text-slate-400 group-hover:text-white opacity-0 group-hover:opacity-100 -ml-0.5 transition-all duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+          </a>
+        </div>
+
+        <div class="flex-1 flex items-center justify-end gap-2 min-w-fit">
+          <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-300 mobile-hide">ENAC &bull; LH / LAN</span>
+        </div>
+      </nav>
+
+      <!-- Workspace Body -->
+      <div class="flex-1 flex flex-col md:flex-row overflow-hidden workspace-split">
+        <!-- Sidebar Directory -->
+        <div class="w-full md:w-64 bg-slate-50 border-r border-slate-200 flex flex-col shrink-0 max-h-40 md:max-h-none overflow-y-auto overflow-x-hidden sidebar-menu">
+          <div class="p-2.5 bg-slate-200/70 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-600">
+            Areas of Study
+          </div>
+          <div id="deck-menu" class="p-2 space-y-1.5">
+            <!-- Populated via script -->
+          </div>
+        </div>
+
+        <!-- Main Content Panel Area -->
+        <div class="flex-1 bg-white p-4 sm:p-6 flex flex-col justify-between overflow-y-auto content-panel">
+          <div id="deck-card-view" class="space-y-4 sm:space-y-5 deck-card-fade">
+            <!-- Top Briefing Row -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-3.5 items-stretch">
+
+              <!-- Left: Briefing Card Tile -->
+              <div class="p-4 sm:p-5 bg-slate-50/60 border border-slate-200/80 rounded-2xl shadow-2xs min-w-0 flex flex-col justify-between h-full space-y-3 sm:space-y-3.5">
+                <div class="space-y-2.5 sm:space-y-3">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span id="card-tag-pill" class="inline-flex items-center text-[10px] sm:text-[10.5px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border"></span>
+                  </div>
+                  <h2 id="card-heading" class="text-xl sm:text-2xl font-black tracking-tight leading-snug text-slate-900"></h2>
+                  <div id="card-desc" class="space-y-2"></div>
+                </div>
+
+                <!-- Primary Action Dock -->
+                <div id="action-dock" class="pt-2.5 border-t border-slate-200/70 flex flex-wrap items-center gap-2.5 sm:gap-3">
+                  <div id="action-links-container" class="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-2.5"></div>
+                </div>
+              </div>
+
+              <!-- Right: Card Hero Visual -->
+              <div id="image-container" class="w-full h-full min-h-[220px] aspect-video sm:aspect-[16/10] rounded-2xl overflow-hidden shadow-xs border border-slate-200/90 relative hidden group bg-slate-100">
+                <img id="card-image" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" alt="Study area illustration">
+              </div>
+
+            </div>
+
+            <!-- Middle Row: Twin Callout Tiles -->
+            <div id="card-callouts" class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-3.5"></div>
+
+            <!-- Skills Footer Area (Exact S1 Match) -->
+            <div id="card-skills" class="w-full pt-2.5 pb-2.5 px-3.5 sm:px-4 rounded-xl border border-slate-200/70 bg-slate-50/60 shadow-2xs flex flex-col" style="--skills-color: #0f172a; --skills-accent: #d97706;">
+              <div class="flex items-center justify-between pb-1.5 mb-2 border-b border-slate-200/70 select-none">
+                <div class="flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-wider text-slate-500">
+                  <svg width="13" height="13" class="shrink-0 transition-colors" style="color: var(--skills-accent);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+                  <span class="transition-colors font-extrabold" style="color: var(--skills-color);">Continuous Assessment Criteria</span>
+                </div>
+                <span class="text-[9.5px] font-mono text-slate-400 font-medium hidden sm:inline">Click to explore criteria</span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-y-2 gap-x-2.5">
+                <div class="skill-tile flex flex-col p-1.5 rounded-lg border border-transparent cursor-pointer select-none group" role="button" tabindex="0" onclick="showCriteriaModal('Fluency')"><span class="skill-word text-[11.5px] font-extrabold uppercase tracking-wide">Fluency</span><span class="text-[9.5px] text-slate-400 font-mono mt-0.5 group-hover:text-slate-600">/ˈfluː.ən.si/</span></div>
+                <div class="skill-tile flex flex-col p-1.5 rounded-lg border border-transparent cursor-pointer select-none group" role="button" tabindex="0" onclick="showCriteriaModal('Grammar')"><span class="skill-word text-[11.5px] font-extrabold uppercase tracking-wide">Grammar</span><span class="text-[9.5px] text-slate-400 font-mono mt-0.5 group-hover:text-slate-600">/ˈɡræm.ər/</span></div>
+                <div class="skill-tile flex flex-col p-1.5 rounded-lg border border-transparent cursor-pointer select-none group" role="button" tabindex="0" onclick="showCriteriaModal('Vocabulary')"><span class="skill-word text-[11.5px] font-extrabold uppercase tracking-wide">Vocabulary</span><span class="text-[9.5px] text-slate-400 font-mono mt-0.5 group-hover:text-slate-600">/vəˈkæb.jʊ.lər.i/</span></div>
+                <div class="skill-tile flex flex-col p-1.5 rounded-lg border border-transparent cursor-pointer select-none group" role="button" tabindex="0" onclick="showCriteriaModal('Pronunciation')"><span class="skill-word text-[11.5px] font-extrabold uppercase tracking-wide">Pronunciation</span><span class="text-[9.5px] text-slate-400 font-mono mt-0.5 group-hover:text-slate-600">/prəˌnʌn.siˈeɪ.ʃən/</span></div>
+                <div class="skill-tile flex flex-col p-1.5 rounded-lg border border-transparent cursor-pointer select-none group" role="button" tabindex="0" onclick="showCriteriaModal('Comprehension')"><span class="skill-word text-[11.5px] font-extrabold uppercase tracking-wide">Comprehension</span><span class="text-[9.5px] text-slate-400 font-mono mt-0.5 group-hover:text-slate-600">/ˌkɒm.prɪˈhen.ʃən/</span></div>
+                <div class="skill-tile flex flex-col p-1.5 rounded-lg border border-transparent cursor-pointer select-none group" role="button" tabindex="0" onclick="showCriteriaModal('Discussion')"><span class="skill-word text-[11.5px] font-extrabold uppercase tracking-wide">Discussion</span><span class="text-[9.5px] text-slate-400 font-mono mt-0.5 group-hover:text-slate-600">/dɪˈskʌʃ.ən/</span></div>
+                <div class="skill-tile flex flex-col p-1.5 rounded-lg border border-transparent cursor-pointer select-none group" role="button" tabindex="0" onclick="showCriteriaModal('Correction')"><span class="skill-word text-[11.5px] font-extrabold uppercase tracking-wide">Correction</span><span class="text-[9.5px] text-slate-400 font-mono mt-0.5 group-hover:text-slate-600">/kəˈrek.ʃən/</span></div>
+                <div class="skill-tile flex flex-col p-1.5 rounded-lg border border-transparent cursor-pointer select-none group" role="button" tabindex="0" onclick="showCriteriaModal('Interaction')"><span class="skill-word text-[11.5px] font-extrabold uppercase tracking-wide">Interaction</span><span class="text-[9.5px] text-slate-400 font-mono mt-0.5 group-hover:text-slate-600">/ˌɪn.təˈræk.ʃən/</span></div>
+                <div class="skill-tile flex flex-col p-1.5 rounded-lg border border-transparent cursor-pointer select-none group" role="button" tabindex="0" onclick="showCriteriaModal('Assessment')"><span class="skill-word text-[11.5px] font-extrabold uppercase tracking-wide">Assessment</span><span class="text-[9.5px] text-slate-400 font-mono mt-0.5 group-hover:text-slate-600">/əˈses.mənt/</span></div>
+                <div class="skill-tile flex flex-col p-1.5 rounded-lg border border-transparent cursor-pointer select-none group" role="button" tabindex="0" onclick="showCriteriaModal('Portfolio')"><span class="skill-word text-[11.5px] font-extrabold uppercase tracking-wide">Portfolio</span><span class="text-[9.5px] text-slate-400 font-mono mt-0.5 group-hover:text-slate-600">/pɔːtˈfəʊ.li.əʊ/</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom status footer -->
+      <footer class="textured-surface bg-[#0f172a] border-t border-[#090d16] px-3.5 py-2 text-[11px] text-slate-300 flex justify-between items-center shrink-0 rounded-b-2xl shadow-inner">
+        <div class="flex items-center justify-start gap-2 min-w-0 sm:flex-1 shrink-0">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+          <span id="footer-status" class="font-medium text-slate-200 truncate mobile-hide">Ready</span>
+        </div>
+
+        <div class="flex items-center justify-center shrink-0 px-2 mobile-hide">
+          <button id="deck-fullscreen-btn" type="button" onclick="toggleDeckFullScreen()" class="w-7 h-7 inline-flex items-center justify-center rounded-lg bg-black/40 hover:bg-black/60 text-slate-300 hover:text-white border border-white/15 shadow-inner transition-all duration-150 cursor-pointer select-none mobile-hide" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">
+            <svg id="deck-fs-icon-expand" width="14" height="14" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+            <svg id="deck-fs-icon-compress" width="14" height="14" class="w-3.5 h-3.5 shrink-0 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 4v4H4m0 0l5-5M16 4v4h4m0 0l-5-5M8 20v-4H4m0 0l5 5M16 20v-4h4m0 0l-5 5"/></svg>
+          </button>
+        </div>
+
+        <div class="flex-1 flex items-center justify-end gap-2 sm:gap-3 min-w-0">
+          <span id="footer-curriculum-label" class="font-medium text-slate-300 sm:truncate">
+            <span class="mobile-hide">GSEA Adaptation Course &bull; </span>
+            <span>Phil PARRIS <span class="text-slate-400 font-mono text-[10px]">(LH/LAN)</span></span>
+            <span class="text-slate-500">&bull;</span>
+            <span class="font-mono text-amber-400 font-bold bg-black/40 px-1.5 py-0.5 rounded border border-white/10 text-[10px]">v1.0.0</span>
+          </span>
+          <a href="https://www.enac.fr/fr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center shrink-0 select-none focus:outline-none" title="Visit Official ENAC Website (https://www.enac.fr) ↗">
+            <img src="images/enac_logo_white.png" alt="ENAC" class="h-4.5 sm:h-5 w-auto object-contain shrink-0 opacity-80 hover:opacity-100 transition-opacity cursor-pointer" height="20">
+          </a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Slide-Over Resource Modal Drawer -->
+  <div id="deck-resource-modal" class="fixed inset-0 z-50 overflow-hidden hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+    <div id="resource-modal-backdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs opacity-0 transition-opacity duration-300"></div>
+
+    <div class="fixed inset-y-0 right-0 max-w-full flex pl-0 sm:pl-10">
+      <div id="deck-modal-drawer" class="w-screen max-w-4xl 2xl:max-w-6xl h-full bg-white shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300 ease-in-out">
+
+        <header id="modal-header" class="textured-surface bg-[#1e293b] text-white px-4 py-3.5 sm:px-6 sm:py-4 flex items-center justify-between gap-3 border-b border-[#0f172a] shrink-0">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span id="modal-tag" class="bg-amber-500/15 border border-amber-500/35 text-amber-300 font-mono text-[10.5px] sm:text-xs font-bold px-2.5 py-0.5 sm:py-1 rounded-md tracking-wide shrink-0">Area 02</span>
+            <h3 id="modal-title" class="text-sm sm:text-base font-bold text-white truncate">Study Materials</h3>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <a id="modal-open-external-btn" href="vocabulary-slides.html" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-xs transition-all no-underline">
+              <span>Open Fullscreen Slides</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <button id="modal-close-btn" type="button" aria-label="Close modal" class="text-slate-300 hover:text-white bg-white/10 hover:bg-white/20 border border-white/10 p-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+          </div>
+        </header>
+
+        <div id="modal-body" class="flex-1 overflow-y-auto bg-slate-50 relative">
+          <!-- Populated dynamically -->
+        </div>
+
+        <footer id="modal-drawer-footer" class="textured-surface bg-[#0f172a] border-t border-[#090d16] px-4 py-2.5 sm:px-6 sm:py-3 hidden sm:flex items-center justify-between text-xs text-slate-300 shrink-0 shadow-inner">
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="modal-scorm-status" class="font-medium text-slate-200">SCORM 1.2 Connected &bull; Active Tracking</span>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <button type="button" onclick="closeModalDrawer()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs shadow-xs transition-all cursor-pointer">
+              <span>Close Drawer</span>
+              <kbd class="font-mono text-[10px] text-slate-400 bg-slate-900 px-1.5 py-0.5 rounded border border-slate-700">Esc</kbd>
+            </button>
+            <a href="https://www.enac.fr/fr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center shrink-0 select-none focus:outline-none" title="Visit Official ENAC Website (https://www.enac.fr) ↗">
+              <img src="images/enac_logo_white.png" alt="ENAC" class="h-4.5 sm:h-5 w-auto object-contain shrink-0 opacity-80 hover:opacity-100 transition-opacity cursor-pointer" height="20">
+            </a>
+          </div>
+        </footer>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Criteria Deep-Dive Modal -->
+  <div id="criteria-modal" class="fixed inset-0 z-50 overflow-y-auto hidden" role="dialog" aria-modal="true">
+    <div class="flex items-center justify-center min-h-screen px-4 py-6">
+      <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs" onclick="closeCriteriaModal()"></div>
+      <div class="relative bg-white border border-slate-200 rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl space-y-4">
+        <div class="flex items-start justify-between gap-3 border-b border-slate-200 pb-3">
+          <div>
+            <span id="crit-category" class="font-mono text-[10px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-300/60 px-2 py-0.5 rounded"></span>
+            <h3 id="crit-title" class="text-lg font-black text-slate-900 mt-1.5"></h3>
+            <p id="crit-ipa" class="font-mono text-xs text-slate-500"></p>
+          </div>
+          <button type="button" onclick="closeCriteriaModal()" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg hover:bg-slate-100 cursor-pointer">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+            <span class="font-bold text-slate-900 block mb-1">Definition</span>
+            <p id="crit-definition"></p>
+          </div>
+          <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+            <span class="font-bold text-slate-900 block mb-1">Aviation Context</span>
+            <p id="crit-aviation"></p>
+          </div>
+          <div class="p-3 bg-amber-50/70 border border-amber-200 rounded-xl">
+            <span class="font-bold text-amber-950 block mb-1">Practical Tip</span>
+            <p id="crit-strategy" class="text-amber-950"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script Configuration -->
+  <script>
+    /**
+     * ============================================================================
+     * ENAC GSEA Adaptation Course — SCORM 1.2 Runtime Engine
+     * © 2026 Phil PARRIS. All Rights Reserved.
+     * Author & Pedagogical Architect: Phil PARRIS (Département LH / LAN)
+     * Protected under the French Intellectual Property Code (Articles L.111-1 & L.121-1).
+     * ============================================================================
+     */
+    window.__GSEA_PROGRAMME_AUTH = Object.freeze({
+      author: "Phil PARRIS",
+      title: "ENAC GSEA Adaptation Course",
+      department: "Département LH / LAN",
+      institution: "École Nationale de l'Aviation Civile (ENAC)",
+      copyright: "© 2026 Phil PARRIS. All Rights Reserved.",
+      academicYear: "2026-2027"
+    });
+
+    const ScormAPI = (() => {
+      let api = null;
+      let isInitialized = false;
+      const sessionStartTime = Date.now();
+
+      function findAPI(win) {
+        let attempts = 0;
+        try {
+          while (win && attempts < 10) {
+            if (win.API) return win.API;
+            if (win.parent && win.parent !== win) win = win.parent;
+            else break;
+            attempts++;
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      function getAPI() {
+        if (api) return api;
+        try {
+          api = findAPI(window);
+          if (!api && window.opener) api = findAPI(window.opener);
+        } catch (e) {}
+        return api;
+      }
+
+      function init() {
+        const a = getAPI();
+        if (a && !isInitialized) {
+          try {
+            const res = a.LMSInitialize("");
+            if (res === "true" || res === true) {
+              isInitialized = true;
+              const status = a.LMSGetValue("cmi.core.lesson_status");
+              if (!status || status === "not attempted") {
+                a.LMSSetValue("cmi.core.lesson_status", "incomplete");
+                a.LMSCommit("");
+              }
+            }
+          } catch (e) {}
+        }
+      }
+
+      function formatScormTime(ms) {
+        const totalSec = Math.floor(ms / 1000);
+        const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+        const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+        const s = String(totalSec % 60).padStart(2, '0');
+        return `${h}:${m}:${s}`;
+      }
+
+      function setProgress(locationStr, markCompleted = false) {
+        const a = getAPI();
+        if (a && isInitialized) {
+          try {
+            if (locationStr) a.LMSSetValue("cmi.core.lesson_location", String(locationStr));
+            if (markCompleted) a.LMSSetValue("cmi.core.lesson_status", "completed");
+            a.LMSCommit("");
+          } catch (e) {}
+        }
+      }
+
+      function finish() {
+        const a = getAPI();
+        if (a && isInitialized) {
+          try {
+            a.LMSSetValue("cmi.core.session_time", formatScormTime(Date.now() - sessionStartTime));
+            a.LMSCommit("");
+            a.LMSFinish("");
+            isInitialized = false;
+          } catch (e) {}
+        }
+      }
+
+      return {
+        init,
+        setProgress,
+        finish,
+        isConnected: () => Boolean(getAPI() && isInitialized)
+      };
+    })();
+
+    /**
+     * GSEA Adaptation Course Configuration — 6 Areas of Study (No Modules, No Tracks)
+     */
+    const ADAPTATION_THEME = {
+      primary: "#1e293b",
+      primaryDark: "#0f172a",
+      primaryDarker: "#090d16",
+      accent: "#d97706",
+      accentDark: "#b45309",
+      accentDarker: "#92400e",
+      highlight: "#fef3c7"
+    };
+
+    const STUDY_AREAS = [
+      {
+        id: 1,
+        badge: "01",
+        tag: "Area 01 • Course Welcome",
+        title: "Introduction",
+        imageUrl: "images/card_01_introduction.jpg",
+        description: "Welcome to the GSEA Adaptation English Course at ENAC.<br><br><em>Focus:</em> Course orientation, diagnostic goals, and building daily confidence in English across six core areas.<br><br>Content space ready — course orientation slides and introductory materials will be added here.",
+        hasSlides: false,
+        statusLabel: "Blank Space Ready"
+      },
+      {
+        id: 2,
+        badge: "02",
+        tag: "Area 02 • Presentation Deck (35 Slides)",
+        title: "Vocabulary",
+        imageUrl: "images/card_02_vocabulary.jpg",
+        description: "MCTA Adaptation Course — Vocabulary Lecture &amp; Study Techniques (35-slide light-mode presentation).<br><br><em>Focus:</em> Techniques for acquiring vocabulary (related words, pronunciation &amp; IPA, collocations, grammar), visual organisation (word trees, word forks, airplane parts), memory tools, and study resources.<br><br>Open the interactive presentation directly inside the viewer or launch fullscreen for classroom projection.",
+        hasSlides: true,
+        slidesUrl: "vocabulary-slides.html",
+        slidesTitle: "MCTA Adaptation Course — Vocabulary (35 Slides)",
+        statusLabel: "35 Slides Live"
+      },
+      {
+        id: 3,
+        badge: "03",
+        tag: "Area 03 • Spoken Flow",
+        title: "Fluency",
+        imageUrl: "images/card_03_fluency.jpg",
+        description: "Developing smooth, natural spoken delivery and spontaneous communication in classroom and aviation discussions.<br><br><em>Focus:</em> Speaking tempo, turn-taking, conversation bridges, and reducing hesitation during pair and group tasks.<br><br>Content space ready — fluency activities and speaking prompts will be added here.",
+        hasSlides: false,
+        statusLabel: "Blank Space Ready"
+      },
+      {
+        id: 4,
+        badge: "04",
+        tag: "Area 04 • Clarity & Rhythm",
+        title: "Pronunciation",
+        imageUrl: "images/card_04_pronunciation.jpg",
+        description: "Building clear spoken intelligibility, accurate word stress, and reliable listening recognition for international environments.<br><br><em>Focus:</em> Problem vowel and consonant contrasts, syllable stress patterns, intonation, and radio-clear speech.<br><br>Content space ready — pronunciation drills and audio guides will be added here.",
+        hasSlides: false,
+        statusLabel: "Blank Space Ready"
+      },
+      {
+        id: 5,
+        badge: "05",
+        tag: "Area 05 • Structure & Accuracy",
+        title: "Grammar",
+        imageUrl: "images/card_05_grammar.jpg",
+        description: "Strengthening essential English sentence patterns for clear, accurate speaking and operational explanations.<br><br><em>Focus:</em> Verb tenses, countable vs. uncountable nouns, modal verbs, prepositions, and cause-and-effect clauses.<br><br>Content space ready — grammar clinics and practice tasks will be added here.",
+        hasSlides: false,
+        statusLabel: "Blank Space Ready"
+      },
+      {
+        id: 6,
+        badge: "06",
+        tag: "Area 06 • Airfield & Flight Context",
+        title: "Aviation",
+        imageUrl: "images/card_06_aviation.jpg",
+        description: "Connecting foundational English skills to real-world civil aviation, air traffic, and aerodrome operations at ENAC.<br><br><em>Focus:</em> Aircraft parts, airfield terminology, operational briefings, and practical civil aviation communication.<br><br>Content space ready — aviation scenarios and operational tasks will be added here.",
+        hasSlides: false,
+        statusLabel: "Blank Space Ready"
+      }
+    ];
+
+    let currentIndex = 0;
+
+    /**
+     * GSEA Adaptation Course — Core Deck Controller (6-Card Deck, No Modules, No Tracks)
+     */
+
+    const CRITERIA_DATA = {
+      'Fluency': {
+        word: 'Fluency',
+        ipa: '/ˈfluː.ən.si/',
+        category: 'ICAO Rating Dimension 4 • Spoken Delivery',
+        definition: 'Speaking smoothly and naturally at an even tempo, without long pauses, awkward silences, or repetitive self-stopping.',
+        aviation: 'In air traffic and flight operations, long hesitations tie up radio frequencies and introduce ambiguity. A steady, predictable tempo signals calm situational control.',
+        strategy: 'Use conversational bridges instead of dead silence: "Looking at the current apron conditions..." or "From an operational standpoint..."'
+      },
+      'Grammar': {
+        word: 'Grammar',
+        ipa: '/ˈɡræm.ər/',
+        category: 'ICAO Rating Dimension 2 • Sentence Structure',
+        definition: 'Using clear, accurate sentence patterns (verb tenses, modal verbs of obligation, cause-and-effect clauses) that convey your meaning without ambiguity.',
+        aviation: 'Standard operational phrasing relies on strict modals (must, should, are required to) and clear incident reporting.',
+        strategy: 'Keep sentence structures direct and controlled: "Due to technical delays, the aircraft held at the holding point before departure."'
+      },
+      'Vocabulary': {
+        word: 'Vocabulary',
+        ipa: '/vəˈkæb.jʊ.lər.i/',
+        category: 'ICAO Rating Dimension 3 • Terminology & Precision',
+        definition: 'Selecting accurate, context-specific words instead of vague terms like "thing" or "problem".',
+        aviation: 'Precise aeronautical terminology guarantees instant mutual comprehension across international flight and ground teams.',
+        strategy: 'Paraphrase accurately if a specific word escapes you: "The paved safety boundary alongside the runway, also known as the shoulder..."'
+      },
+      'Pronunciation': {
+        word: 'Pronunciation',
+        ipa: '/prəˌnʌn.siˈeɪ.shən/',
+        category: 'ICAO Rating Dimension 1 • Intelligibility & Rhythm',
+        definition: 'Clear word stress, distinct syllable rhythm, and accurate sounds so international listeners understand your speech easily on the first attempt.',
+        aviation: 'You do not need a native accent; you need clear intelligibility. Correct word stress prevents misunderstandings on radio frequencies.',
+        strategy: 'Emphasize key informative words (runway numbers, flight levels, constraints) with calm, deliberate pacing.'
+      },
+      'Comprehension': {
+        word: 'Comprehension',
+        ipa: '/ˌkɒm.prɪˈhen.ʃən/',
+        category: 'ICAO Rating Dimension 5 • Listening Accuracy',
+        definition: 'Understanding spoken instructions, unexpected questions, and fast conversational English across international accents.',
+        aviation: 'Controllers and pilots must understand non-routine requests immediately and confirm critical parameters accurately.',
+        strategy: 'When uncertain, ask for clarification concisely and specifically rather than guessing.'
+      },
+      'Discussion': {
+        word: 'Discussion',
+        ipa: '/dɪˈskʌʃ.ən/',
+        category: 'Interactive Speaking • Collaborative Exchange',
+        definition: 'Exchanging viewpoints, weighing operational trade-offs, and responding constructively to partners in real time.',
+        aviation: 'Safety briefings and team debriefings depend on clear, respectful spoken dialogue.',
+        strategy: 'Acknowledge your partner briefly ("I see your point about delays, however...") before adding your perspective.'
+      },
+      'Correction': {
+        word: 'Correction',
+        ipa: '/kəˈrek.ʃən/',
+        category: 'Self-Monitoring • Accuracy & Repair',
+        definition: 'Noticing and smoothly repairing slips in grammar, numbers, or pronunciation while speaking.',
+        aviation: 'Clear readback correction ("Correction, runway two-six...") keeps safety-critical communication accurate.',
+        strategy: 'Correct yourself calmly and move forward without losing momentum.'
+      },
+      'Interaction': {
+        word: 'Interaction',
+        ipa: '/ˌɪn.təˈræk.ʃən/',
+        category: 'ICAO Rating Dimension 6 • Turn-Taking',
+        definition: 'Responding promptly, maintaining natural conversation flow, and checking mutual understanding.',
+        aviation: 'Effective coordination requires timely responses and active listening.',
+        strategy: 'Keep turns focused and invite your partner in with direct follow-up questions.'
+      },
+      'Assessment': {
+        word: 'Assessment',
+        ipa: '/əˈses.mənt/',
+        category: 'Progress Tracking • Benchmarking',
+        definition: 'Evaluating spoken performance clearly against transparent language criteria.',
+        aviation: 'Regular progress checks help identify strengths and pinpoint priority speaking targets early.',
+        strategy: 'Use feedback checklists after each classroom activity to choose one concrete goal for the next task.'
+      },
+      'Portfolio': {
+        word: 'Portfolio',
+        ipa: '/pɔːtˈfəʊ.li.əʊ/',
+        category: 'Autonomous Study • Active Log',
+        definition: 'Keeping an organized personal record of new words, pronunciation notes, and useful phrases.',
+        aviation: 'Active vocabulary notebooks and personal sentence examples make new terms stick permanently.',
+        strategy: 'Record related words, pronunciation, collocations, and personal example sentences for every new term.'
+      }
+    };
+
+    function showCriteriaModal(key) {
+      const data = CRITERIA_DATA[key];
+      if (!data) return;
+      document.getElementById('crit-category').textContent = data.category;
+      document.getElementById('crit-title').textContent = data.word;
+      document.getElementById('crit-ipa').textContent = data.ipa;
+      document.getElementById('crit-definition').textContent = data.definition;
+      document.getElementById('crit-aviation').textContent = data.aviation;
+      document.getElementById('crit-strategy').textContent = data.strategy;
+      document.getElementById('criteria-modal').classList.remove('hidden');
+    }
+
+    function closeCriteriaModal() {
+      const modal = document.getElementById('criteria-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function buildMenu() {
+      const menuEl = document.getElementById('deck-menu');
+      if (!menuEl) return;
+      menuEl.innerHTML = '';
+
+      STUDY_AREAS.forEach((area, idx) => {
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.setAttribute('data-card-idx', idx);
+        item.setAttribute('aria-label', `Navigate to ${area.title}`);
+
+        const statusDot = area.hasSlides
+          ? `<span class="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" title="Presentation Ready"></span>`
+          : '';
+
+        item.innerHTML = `
+          <div class="flex items-center gap-2 min-w-0 pr-1 pointer-events-none">
+            <span class="flight-strip-badge font-mono text-[10px] font-bold px-1.5 py-0.5 rounded transition-all">${area.badge}</span>
+            <span class="flight-strip-title truncate text-xs transition-all pointer-events-none">${area.title}</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0 pointer-events-none">
+            ${statusDot}
+            <svg class="flight-strip-chevron w-3.5 h-3.5 shrink-0 opacity-40 transition-all" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </div>
+        `;
+        item.addEventListener('click', () => renderCard(idx));
+        menuEl.appendChild(item);
+      });
+
+      updateMenu(currentIndex);
+    }
+
+    function updateMenu(activeIdx) {
+      const menuEl = document.getElementById('deck-menu');
+      if (!menuEl) return;
+      const items = menuEl.querySelectorAll('button[data-card-idx]');
+
+      items.forEach((btn) => {
+        const idx = parseInt(btn.getAttribute('data-card-idx'), 10);
+        const isActive = idx === activeIdx;
+        const badge = btn.querySelector('.flight-strip-badge');
+        const title = btn.querySelector('.flight-strip-title');
+        const chevron = btn.querySelector('.flight-strip-chevron');
+
+        if (isActive) {
+          btn.className = "flight-strip-card w-full text-left px-2.5 py-2 rounded-lg text-xs font-bold flex items-center justify-between border border-amber-400/70 bg-amber-50/90 text-slate-900 shadow-xs cursor-pointer";
+          if (badge) badge.className = "flight-strip-badge font-mono text-[10px] font-black px-1.5 py-0.5 rounded bg-amber-600 text-white border border-amber-700";
+          if (title) title.className = "flight-strip-title truncate text-xs font-extrabold text-slate-900 pointer-events-none";
+          if (chevron) chevron.className = "flight-strip-chevron w-3.5 h-3.5 shrink-0 text-amber-700 opacity-100";
+        } else {
+          btn.className = "flight-strip-card w-full text-left px-2.5 py-2 rounded-lg text-xs font-medium flex items-center justify-between border border-slate-200/80 bg-white text-slate-700 hover:bg-slate-100/80 hover:border-slate-300 cursor-pointer";
+          if (badge) badge.className = "flight-strip-badge font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200";
+          if (title) title.className = "flight-strip-title truncate text-xs font-semibold text-slate-700 pointer-events-none";
+          if (chevron) chevron.className = "flight-strip-chevron w-3.5 h-3.5 shrink-0 text-slate-400 opacity-50";
+        }
+      });
+    }
+
+    function formatCardDescription(area) {
+      const parts = (area.description || '').split(/<br\s*\/?>\s*<br\s*\/?>/i);
+      const introText = (parts[0] || '').trim();
+      const focusText = (parts[1] || '').replace(/<\/?em>/gi, '').replace(/Focus:\s*/i, '').trim();
+      const noteText = (parts[2] || '').trim();
+
+      const leadHtml = `
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-normal">${introText}</p>
+      `;
+
+      let calloutsHtml = '';
+      if (focusText) {
+        calloutsHtml += `
+          <div class="p-3.5 bg-white border border-slate-200/90 rounded-xl flex items-start gap-2.5 shadow-2xs h-full">
+            <span class="inline-flex items-center text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-700 shrink-0 mt-0.5">Focus</span>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">${focusText}</p>
+          </div>
+        `;
+      }
+
+      if (noteText) {
+        const badgeLabel = area.hasSlides ? 'Presentation' : 'Status';
+        const badgeClasses = area.hasSlides
+          ? 'bg-amber-100 border-amber-300/60 text-amber-900'
+          : 'bg-slate-100 border-slate-200 text-slate-700';
+        calloutsHtml += `
+          <div class="p-3.5 bg-white border border-slate-200/90 rounded-xl flex items-start gap-2.5 shadow-2xs h-full">
+            <span class="inline-flex items-center text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${badgeClasses} shrink-0 mt-0.5">${badgeLabel}</span>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-normal">${noteText}</p>
+          </div>
+        `;
+      }
+
+      return { leadHtml, calloutsHtml };
+    }
+
+    function renderCard(idx) {
+      if (idx < 0 || idx >= STUDY_AREAS.length) return;
+      currentIndex = idx;
+      const area = STUDY_AREAS[currentIndex];
+
+      const cardView = document.getElementById('deck-card-view');
+      if (cardView) {
+        cardView.classList.remove('deck-card-fade');
+        void cardView.offsetWidth;
+        cardView.classList.add('deck-card-fade');
+      }
+
+      // Tag Pill & Heading
+      const tagPill = document.getElementById('card-tag-pill');
+      if (tagPill) {
+        tagPill.textContent = area.tag;
+        tagPill.className = area.hasSlides
+          ? "inline-flex items-center text-[10px] sm:text-[10.5px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border bg-amber-100 text-amber-900 border-amber-300/70"
+          : "inline-flex items-center text-[10px] sm:text-[10.5px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border bg-slate-100 text-slate-700 border-slate-300/80";
+      }
+
+      const headingEl = document.getElementById('card-heading');
+      if (headingEl) headingEl.textContent = `${area.badge}. ${area.title}`;
+
+      const { leadHtml, calloutsHtml } = formatCardDescription(area);
+      const descEl = document.getElementById('card-desc');
+      if (descEl) descEl.innerHTML = leadHtml;
+
+      const calloutsEl = document.getElementById('card-callouts');
+      if (calloutsEl) calloutsEl.innerHTML = calloutsHtml;
+
+      // Action Dock Buttons
+      const actionsEl = document.getElementById('action-links-container');
+      if (actionsEl) {
+        if (area.hasSlides) {
+          actionsEl.innerHTML = `
+            <button type="button" onclick="openAreaDrawer(${currentIndex})" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold text-white bg-amber-600 hover:bg-amber-700 border border-amber-700 shadow-xs transition-all cursor-pointer">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 13v-1m4 1v-3m4 3V8M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
+              <span>View Slide Deck</span>
+            </button>
+            <a href="${area.slidesUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold text-slate-800 bg-white hover:bg-slate-100 border border-slate-300 shadow-xs transition-all no-underline">
+              <span>Fullscreen Presentation</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          `;
+        } else {
+          actionsEl.innerHTML = `
+            <button type="button" onclick="openAreaDrawer(${currentIndex})" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold text-white bg-slate-800 hover:bg-slate-900 border border-slate-900 shadow-xs transition-all cursor-pointer">
+              <span>Open Study Space</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+            <span class="font-mono text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-1.5 rounded-md bg-slate-100 text-slate-600 border border-slate-200">${area.statusLabel}</span>
+          `;
+        }
+      }
+
+      // Hero Image
+      const imgContainer = document.getElementById('image-container');
+      const imgEl = document.getElementById('card-image');
+      if (imgContainer && imgEl && area.imageUrl) {
+        imgContainer.classList.remove('hidden');
+        imgEl.src = area.imageUrl;
+        imgEl.alt = `${area.title} — GSEA Adaptation`;
+      }
+
+      // Counter & Buttons
+      const counterBadge = document.getElementById('counter-badge');
+      if (counterBadge) counterBadge.textContent = `${currentIndex + 1} of ${STUDY_AREAS.length}`;
+
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      if (prevBtn) prevBtn.disabled = currentIndex === 0;
+      if (nextBtn) nextBtn.disabled = currentIndex === STUDY_AREAS.length - 1;
+
+      const footerStatus = document.getElementById('footer-status');
+      if (footerStatus) footerStatus.textContent = `Area ${area.badge}: ${area.title}`;
+
+      updateMenu(currentIndex);
+
+      try {
+        sessionStorage.setItem('gsea_adaptation_card', String(currentIndex));
+        if (window.history && typeof window.history.replaceState === 'function') {
+          window.history.replaceState(null, '', `#card-${area.id}`);
+        }
+      } catch (e) {}
+
+      ScormAPI.setProgress(`card-${area.id}`, currentIndex === STUDY_AREAS.length - 1);
+    }
+
+    function stepDeck(delta) {
+      const target = currentIndex + delta;
+      if (target >= 0 && target < STUDY_AREAS.length) {
+        renderCard(target);
+      }
+    }
+
+    function openAreaDrawer(idx) {
+      const area = STUDY_AREAS[idx];
+      if (!area) return;
+
+      const modal = document.getElementById('deck-resource-modal');
+      const backdrop = document.getElementById('resource-modal-backdrop');
+      const drawer = document.getElementById('deck-modal-drawer');
+      const modalTag = document.getElementById('modal-tag');
+      const modalTitle = document.getElementById('modal-title');
+      const modalBody = document.getElementById('modal-body');
+      const extBtn = document.getElementById('modal-open-external-btn');
+
+      if (modalTag) modalTag.textContent = `Area ${area.badge}`;
+      if (modalTitle) modalTitle.textContent = area.hasSlides ? area.slidesTitle : `${area.title} — Study Space`;
+
+      if (area.hasSlides) {
+        if (extBtn) {
+          extBtn.href = area.slidesUrl;
+          extBtn.classList.remove('hidden');
+        }
+        if (modalBody) {
+          modalBody.className = "flex-1 overflow-hidden bg-slate-100 relative";
+          modalBody.innerHTML = `
+            <iframe src="${area.slidesUrl}" title="${area.slidesTitle}" class="w-full h-full border-0 absolute inset-0"></iframe>
+          `;
+        }
+      } else {
+        if (extBtn) extBtn.classList.add('hidden');
+        if (modalBody) {
+          modalBody.className = "flex-1 overflow-y-auto p-5 sm:p-8 bg-slate-50";
+          modalBody.innerHTML = `
+            <div class="max-w-2xl mx-auto mt-4 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-4">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-100 text-slate-700 border border-slate-200">Area ${area.badge} &bull; Placeholder</span>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-amber-100 text-amber-900 border border-amber-300/60">Ready for Content</span>
+              </div>
+              <h4 class="text-xl font-black text-slate-900">${area.title}</h4>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                This area of study is structured and ready. Slides, worksheets, audio drills, and classroom activities for <strong>${area.title}</strong> will be placed here.
+              </p>
+              <div class="p-4 bg-slate-50 border border-dashed border-slate-300 rounded-xl text-xs text-slate-500">
+                Tip: Switch to <strong>Area 02 &bull; Vocabulary</strong> to launch the 35-slide light-mode MCTA Adaptation Vocabulary Presentation.
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      if (modal) modal.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        if (backdrop) backdrop.classList.remove('opacity-0');
+        if (drawer) drawer.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeModalDrawer() {
+      const modal = document.getElementById('deck-resource-modal');
+      const backdrop = document.getElementById('resource-modal-backdrop');
+      const drawer = document.getElementById('deck-modal-drawer');
+      if (backdrop) backdrop.classList.add('opacity-0');
+      if (drawer) drawer.classList.add('translate-x-full');
+      setTimeout(() => {
+        if (modal) modal.classList.add('hidden');
+        const modalBody = document.getElementById('modal-body');
+        if (modalBody) modalBody.innerHTML = '';
+      }, 280);
+    }
+
+    function toggleDeckFullScreen() {
+      const docEl = document.documentElement;
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        if (docEl.requestFullscreen) docEl.requestFullscreen();
+        else if (docEl.webkitRequestFullscreen) docEl.webkitRequestFullscreen();
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      }
+    }
+
+    function initDeck() {
+      ScormAPI.init();
+      window.addEventListener('beforeunload', () => ScormAPI.finish());
+      window.addEventListener('pagehide', () => ScormAPI.finish());
+      window.addEventListener('unload', () => ScormAPI.finish());
+
+      document.getElementById('prev-btn').addEventListener('click', () => stepDeck(-1));
+      document.getElementById('next-btn').addEventListener('click', () => stepDeck(1));
+
+      const closeBtn = document.getElementById('modal-close-btn');
+      if (closeBtn) closeBtn.addEventListener('click', closeModalDrawer);
+
+      const backdrop = document.getElementById('resource-modal-backdrop');
+      if (backdrop) backdrop.addEventListener('click', closeModalDrawer);
+
+      document.addEventListener('keydown', (e) => {
+        const critModal = document.getElementById('criteria-modal');
+        if (e.key === 'Escape' && critModal && !critModal.classList.contains('hidden')) {
+          closeCriteriaModal();
+          return;
+        }
+        const drawerModal = document.getElementById('deck-resource-modal');
+        if (e.key === 'Escape' && drawerModal && !drawerModal.classList.contains('hidden')) {
+          closeModalDrawer();
+          return;
+        }
+        const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+        if (activeTag === 'input' || activeTag === 'textarea' || activeTag === 'select') return;
+        if (!drawerModal || drawerModal.classList.contains('hidden')) {
+          if (e.key === 'ArrowLeft') { e.preventDefault(); stepDeck(-1); }
+          if (e.key === 'ArrowRight') { e.preventDefault(); stepDeck(1); }
+        }
+      });
+
+      const updateDeckFsIcons = () => {
+        const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+        const expandIcon = document.getElementById('deck-fs-icon-expand');
+        const compressIcon = document.getElementById('deck-fs-icon-compress');
+        if (expandIcon) expandIcon.classList.toggle('hidden', isFs);
+        if (compressIcon) compressIcon.classList.toggle('hidden', !isFs);
+      };
+      document.addEventListener('fullscreenchange', updateDeckFsIcons);
+      document.addEventListener('webkitfullscreenchange', updateDeckFsIcons);
+
+      let initialIdx = 0;
+      try {
+        const match = (window.location.hash + ' ' + window.location.search).match(/card-?(\d+)/i);
+        if (match) {
+          const parsed = parseInt(match[1], 10) - 1;
+          if (!isNaN(parsed) && parsed >= 0 && parsed < STUDY_AREAS.length) initialIdx = parsed;
+        } else {
+          const saved = sessionStorage.getItem('gsea_adaptation_card');
+          if (saved !== null) {
+            const parsed = parseInt(saved, 10);
+            if (!isNaN(parsed) && parsed >= 0 && parsed < STUDY_AREAS.length) initialIdx = parsed;
+          }
+        }
+      } catch (e) {}
+
+      buildMenu();
+      renderCard(initialIdx);
+    }
+
+    window.showCriteriaModal = showCriteriaModal;
+    window.closeCriteriaModal = closeCriteriaModal;
+    window.openAreaDrawer = openAreaDrawer;
+    window.closeModalDrawer = closeModalDrawer;
+    window.toggleDeckFullScreen = toggleDeckFullScreen;
+
+    document.addEventListener('DOMContentLoaded', initDeck);
+
+  </script>
+</body>
+</html>

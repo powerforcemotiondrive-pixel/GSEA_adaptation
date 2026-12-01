@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="com.enac.gsea.adaptation" version="1.0"
+          xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+          xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+  </metadata>
+  <organizations default="GSEA_ADAPTATION_ORG">
+    <organization identifier="GSEA_ADAPTATION_ORG">
+      <title>GSEA Adaptation Course - English Language Foundation</title>
+      <item identifier="ITEM_01_INTRO" identifierref="RESOURCE_1" parameters="#card-1">
+        <title>01. Introduction</title>
+      </item>
+      <item identifier="ITEM_02_VOCAB" identifierref="RESOURCE_1" parameters="#card-2">
+        <title>02. Vocabulary</title>
+      </item>
+      <item identifier="ITEM_03_FLUENCY" identifierref="RESOURCE_1" parameters="#card-3">
+        <title>03. Fluency</title>
+      </item>
+      <item identifier="ITEM_04_PRONUNCIATION" identifierref="RESOURCE_1" parameters="#card-4">
+        <title>04. Pronunciation</title>
+      </item>
+      <item identifier="ITEM_05_GRAMMAR" identifierref="RESOURCE_1" parameters="#card-5">
+        <title>05. Grammar</title>
+      </item>
+      <item identifier="ITEM_06_AVIATION" identifierref="RESOURCE_1" parameters="#card-6">
+        <title>06. Aviation</title>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="RESOURCE_1" type="webcontent" adlcp:scormtype="sco" href="index.html">
+      <file href="index.html"/>
+      <file href="output.css"/>
+      <file href="vocabulary-slides.html"/>
+      <file href="COPYRIGHT.md"/>
+      <file href="CHECKSUMS.sha256"/>
+      <file href="images/enac_logo_white.png"/>
+      <file href="images/card_01_introduction.jpg"/>
+      <file href="images/card_02_vocabulary.jpg"/>
+      <file href="images/card_03_fluency.jpg"/>
+      <file href="images/card_04_pronunciation.jpg"/>
+      <file href="images/card_05_grammar.jpg"/>
+      <file href="images/card_06_aviation.jpg"/>
+      <file href="images/vocab/airplane_parts.png"/>
+      <file href="images/vocab/enac_header.png"/>
+      <file href="images/vocab/mcta_logo.png"/>
+      <file href="images/vocab/vocab_book.png"/>
+      <file href="images/vocab/word_fork_window.png"/>
+      <file href="images/vocab/word_tree_furniture.png"/>
+    </resource>
+  </resources>
+</manifest>

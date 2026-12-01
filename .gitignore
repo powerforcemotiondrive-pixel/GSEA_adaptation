@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.DS_Store
+*.iso
+*.dmg
+GSEA_Adaptation_SCORM*.zip
+students.private.json
+tmp/

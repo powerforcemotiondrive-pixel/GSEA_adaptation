@@ -1,0 +1,25 @@
+# ============================================================================
+# ENAC GSEA Adaptation Course — Cryptographic SHA-256 Manifest
+# Author & Pedagogical Architect: Phil PARRIS (Département LH / LAN)
+# © 2026 Phil PARRIS. All Rights Reserved.
+# Generated: 2026-12-01T13:06:13.807Z
+# ============================================================================
+
+d95de6a07deea59d2c13b1f4105ab1e88d2259a4a466d25c4737527af4e37adc  imsmanifest.xml
+dead96742bdf6da10de30de54d0cf61d1aedf283ec39b44c731e14e4ef803b3c  COPYRIGHT.md
+ad48e9678577a982b3777d56b3b94bf392670f3656a8b3c3584876ef94cbbedf  index.html
+125f801575de19ee0b3ddac30856554ff69341925e99caa059a87c054f596b6c  vocabulary-slides.html
+182a251e8abda0f0f82408658fbe6d539c4389de9e547f808ee9ccccd710df16  output.css
+bfe77c5be4ed68875583adda17d6082c8dd032044df6f47d5829effcbdf28b6f  images/card_01_introduction.jpg
+fba615db90bbc50495f2314231c7a407fb556b5a03ba30197053b918465ea940  images/card_02_vocabulary.jpg
+37d563a06378c34a7a7f52195b535614b0ffa8f3434f6c8f360cf99b24a5435e  images/card_03_fluency.jpg
+d68a042e2093897266a7d88945ee04d8541c82cf65b1c563c775628248209de2  images/card_04_pronunciation.jpg
+c8bc72d00db44f08d34c389f169dba09ee374da3ade5563232dee7d3b200525e  images/card_05_grammar.jpg
+1b5a550ef595ab4de7b51a76b47be57a4ddca84c225fe0c5cd191ce65e848e06  images/card_06_aviation.jpg
+53052cf828d43ecdc2d87dae624d7cf8f068cac83c7f60d38be82f803e290cf9  images/enac_logo_white.png
+16a37066aae594e06db43e16d346e77f105f005032c6ca4716488c47f02e9e94  images/vocab/airplane_parts.png
+461cafde109e83c17f7ba7d2581b6ea824faf15ea97d1cd1cf9ade2985cde1fe  images/vocab/enac_header.png
+4799b716749c542059ee44845797324472b6c2d6f3338ff9ef4ce03b6db4ba2c  images/vocab/mcta_logo.png
+9645123e7f28fd566dd9f9f8c1059a483b8c472f27d7505cd5ec74469a9d88f0  images/vocab/vocab_book.png
+0a8003a8d3086c8f95e6b9e2d30a373a0877a4022938ce51129122bccaf08db5  images/vocab/word_fork_window.png
+f22d6e519ee18744d1c69f09a289ab800b3a99c550e26bd2f6fc7dd90c9ec82f  images/vocab/word_tree_furniture.png

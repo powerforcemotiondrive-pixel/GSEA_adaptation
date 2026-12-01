@@ -1,0 +1,34 @@
+{
+  "name": "gsea-adaptation-scorm",
+  "version": "1.0.0",
+  "description": "ENAC GSEA Adaptation Courseware and SCORM 1.2 Package",
+  "main": "index.html",
+  "scripts": {
+    "build:html": "node scripts/build-html.js",
+    "build:css": "npx @tailwindcss/cli -i ./src/input.css -o ./output.css --minify",
+    "build": "node scripts/build-html.js && npx @tailwindcss/cli -i ./src/input.css -o ./output.css --minify",
+    "package": "node scripts/package-scorm.js && node scripts/package-iso.js",
+    "package:scorm": "node scripts/package-scorm.js",
+    "package:iso": "node scripts/package-iso.js",
+    "serve": "python3 -m http.server 8000"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/powerforcemotiondrive-pixel/GSEA_adaptation.git"
+  },
+  "keywords": [
+    "enac",
+    "gsea",
+    "adaptation",
+    "english",
+    "scorm",
+    "moodle"
+  ],
+  "author": "Phil Parris",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.3",
+    "tailwindcss": "^4.3.3"
+  }
+}
