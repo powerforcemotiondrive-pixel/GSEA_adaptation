@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--
+    ==========================================================================
+    ENAC GSEA Adaptation Course — Vocabulary Presentation Deck (Updated)
+    © 2026 Phil PARRIS. All Rights Reserved.
+    Author & Pedagogical Architect: Phil PARRIS (Département LH / LAN)
+    Protected under the French Intellectual Property Code (Articles L.111-1 & L.121-1).
+    Strictly licensed for official ENAC GSEA training.
+    ==========================================================================
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Phil PARRIS">
+  <meta name="creator" content="Phil PARRIS (ENAC LH/LAN)">
+  <meta name="copyright" content="© 2026 Phil PARRIS. All Rights Reserved.">
+  <title>MCTA Adaptation Course - Breaking the B2 Vocabulary Plateau (ENAC)</title>
+  <style>
+    :root {
+      --navy: #0F3955;
+      --dark-blue: #00194C;
+      --slate-900: #0f172a;
+      --slate-600: #475569;
+      --slate-200: #e2e8f0;
+      --sky: #0284c7;
+      --sky-soft: #f0f9ff;
+      --sky-border: #bae6fd;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fcd34d;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --green-border: #a7f3d0;
+      --gray-num: #3F3F3F;
+      --gray-note: #64748b;
+      --slide-w: 960px;
+      --slide-h: 540px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: #f1f5f9;
+      background-image: radial-gradient(rgba(15, 23, 42, 0.075) 1.2px, transparent 1.2px);
+      background-size: 20px 20px;
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      color: var(--navy);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      user-select: text;
+    }
+
+    /* Clean Light-Mode Projector Topbar */
+    .topbar {
+      height: 48px;
+      background: #ffffff;
+      color: var(--slate-900);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      border-bottom: 1px solid var(--slate-200);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      flex-shrink: 0;
+      z-index: 20;
+      font-size: 13px;
+      gap: 12px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .hub-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #f8fafc;
+      color: var(--slate-900);
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .hub-back-link:hover {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    body.in-iframe .hub-back-link {
+      display: none !important;
+    }
+
+    .topbar-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      padding: 3px 8px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .topbar-title {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 800;
+      font-size: 13.5px;
+      letter-spacing: 0.2px;
+      color: var(--slate-900);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      background: #f8fafc;
+      color: var(--slate-900);
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 5px 11px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    .nav-btn-primary {
+      background: #d97706;
+      color: #ffffff;
+      border-color: #b45309;
+    }
+
+    .nav-btn-primary:hover:not(:disabled) {
+      background: #b45309;
+      color: #ffffff;
+      border-color: #92400e;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .slide-select {
+      background: #ffffff;
+      color: var(--slate-900);
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      max-width: 245px;
+      cursor: pointer;
+    }
+
+    .slide-counter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--slate-900);
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 9px;
+      min-width: 68px;
+      text-align: center;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      background: #e2e8f0;
+      flex-shrink: 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--amber);
+      width: 4.35%;
+      transition: width 0.2s ease;
+    }
+
+    /* Viewport stage scaling 960x540 cleanly inside light canvas */
+    .stage-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 14px;
+    }
+
+    .slide-stage {
+      width: var(--slide-w);
+      height: var(--slide-h);
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      position: relative;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+      transform-origin: center center;
+      flex-shrink: 0;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      background: #ffffff;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    /* Light-Mode Split-Sidebar Layout */
+    .split-left {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 314px;
+      height: 540px;
+      background: #f8fafc;
+      color: var(--navy);
+      border-right: 1px solid #e2e8f0;
+    }
+
+    .split-rule-top {
+      position: absolute;
+      left: 23px;
+      top: 170px;
+      width: 264px;
+      height: 4px;
+      background: var(--navy);
+      border-radius: 2px;
+    }
+
+    .split-rule-mid {
+      position: absolute;
+      left: 65px;
+      top: 256px;
+      width: 172px;
+      height: 3px;
+      background: var(--amber);
+      border-radius: 2px;
+    }
+
+    .split-meta {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      top: 278px;
+      text-align: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate-600);
+      line-height: 1.45;
+    }
+
+    .split-book {
+      position: absolute;
+      left: 50px;
+      top: 364px;
+      width: 208px;
+      height: 139px;
+      object-fit: contain;
+    }
+
+    .split-right {
+      position: absolute;
+      left: 314px;
+      top: 0;
+      width: 646px;
+      height: 540px;
+      background: #ffffff;
+      padding: 26px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 13px;
+    }
+
+    .left-title-box {
+      position: absolute;
+      left: 20px;
+      width: 274px;
+      text-align: center;
+      color: var(--navy);
+      font-weight: bold;
+    }
+
+    .phase-kicker {
+      position: absolute;
+      left: 20px;
+      width: 274px;
+      top: 26px;
+      text-align: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--amber);
+    }
+
+    /* Light-Mode Section Banner Layout */
+    .banner-band {
+      position: absolute;
+      left: 0;
+      top: 111px;
+      width: 960px;
+      height: 288px;
+      background: var(--sky-soft);
+      border-top: 2px solid var(--sky-border);
+      border-bottom: 2px solid var(--sky-border);
+    }
+
+    .banner-accent {
+      position: absolute;
+      left: 66px;
+      top: 142px;
+      width: 72px;
+      height: 5px;
+      background: var(--amber);
+      border-radius: 3px;
+    }
+
+    .banner-kicker {
+      position: absolute;
+      left: 66px;
+      top: 162px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--amber);
+    }
+
+    .banner-title {
+      position: absolute;
+      left: 66px;
+      top: 192px;
+      width: 470px;
+      font-size: 40px;
+      font-weight: bold;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .banner-sub {
+      position: absolute;
+      left: 66px;
+      top: 325px;
+      width: 470px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--slate-600);
+    }
+
+    .banner-book {
+      position: absolute;
+      left: 575px;
+      top: 152px;
+      width: 302px;
+      height: 201px;
+      object-fit: contain;
+    }
+
+    /* Title & Closing Slide Layout */
+    .cover-header {
+      position: absolute;
+      left: 11px;
+      top: 5px;
+      width: 440px;
+      height: 67px;
+      object-fit: contain;
+    }
+
+    .cover-mcta {
+      position: absolute;
+      left: 821px;
+      top: 11px;
+      width: 128px;
+      height: 180px;
+      object-fit: contain;
+    }
+
+    /* Full-Width Table Slides */
+    .full-slide {
+      width: 100%;
+      height: 100%;
+      padding: 24px 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #ffffff;
+    }
+
+    .full-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--slate-200);
+      padding-bottom: 10px;
+    }
+
+    .full-title {
+      font-size: 23px;
+      font-weight: bold;
+      color: var(--navy);
+    }
+
+    .full-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #92400e;
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      padding: 3px 9px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    /* Cards & Typography Helpers */
+    .slide-heading {
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--navy);
+      line-height: 1.25;
+      border-bottom: 1px solid var(--slate-200);
+      padding-bottom: 8px;
+    }
+
+    .card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px 15px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.45;
+      color: var(--slate-900);
+    }
+
+    .card-sky {
+      background: var(--sky-soft);
+      border: 1px solid var(--sky-border);
+    }
+
+    .card-amber {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+    }
+
+    .card-green {
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+    }
+
+    .card-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--navy);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .list-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--slate-900);
+    }
+
+    .list-item {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+
+    .list-item strong {
+      color: var(--navy);
+    }
+
+    .u {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 2px;
+      text-decoration-color: var(--amber);
+      font-weight: 700;
+    }
+
+    .u-green {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 2px;
+      text-decoration-color: var(--green);
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .green {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .italic {
+      font-style: italic;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--navy);
+    }
+
+    .pill-ban {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+
+    /* Tables (uniform 1px borders) */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      line-height: 1.38;
+      color: var(--slate-900);
+    }
+
+    .data-table th {
+      background: var(--navy);
+      color: #ffffff;
+      text-align: left;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--navy);
+    }
+
+    .data-table td {
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      vertical-align: top;
+      background: #ffffff;
+    }
+
+    .data-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Built-in Offline Countdown Timer */
+    .timer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-top: auto;
+    }
+
+    .timer-label {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--slate-600);
+    }
+
+    .timer-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .timer-display {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy);
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 3px 10px;
+      min-width: 70px;
+      text-align: center;
+    }
+
+    .timer-display.done {
+      color: #ffffff;
+      background: var(--amber);
+      border-color: #b45309;
+    }
+
+    .timer-btn {
+      background: #ffffff;
+      color: var(--slate-900);
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .timer-btn:hover {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    .timer-btn-start {
+      background: var(--amber);
+      color: #ffffff;
+      border-color: #b45309;
+    }
+
+    .timer-btn-start:hover {
+      background: #b45309;
+      border-color: #92400e;
+    }
+
+    /* Floating Prev/Next side arrows in clean light styling */
+    .side-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--slate-900);
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      width: 40px;
+      height: 56px;
+      border-radius: 8px;
+      font-size: 20px;
+      cursor: pointer;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .side-nav:hover:not(:disabled) {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    .side-nav:disabled {
+      opacity: 0.22;
+      cursor: default;
+    }
+
+    .side-prev { left: 12px; }
+    .side-next { right: 12px; }
+
+    @media (max-width: 820px) {
+      .topbar-title, .topbar-badge { display: none; }
+      .slide-select { max-width: 155px; }
+      .side-nav { display: none; }
+    }
+
+    @media print {
+      body { background: #ffffff !important; background-image: none !important; overflow: visible; display: block; }
+      .topbar, .progress-track, .side-nav { display: none !important; }
+      .stage-wrapper { display: block; padding: 0; }
+      .slide-stage { transform: none !important; box-shadow: none; border: none; width: 100%; height: auto; }
+      .slide { display: block !important; page-break-after: always; margin-bottom: 12px; border: 1px solid #cbd5e1; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <a href="index.html#card-2" class="hub-back-link" title="Return to GSEA Adaptation Hub">&larr; Back to Hub</a>
+    <span class="topbar-badge">Area 02 &bull; Slides</span>
+    <div class="topbar-title">ENAC &mdash; MCTA Adaptation Course: Breaking the B2 Vocabulary Plateau</div>
+  </div>
+  <div class="topbar-controls">
+    <button class="nav-btn" id="btnPrev" type="button" onclick="prevSlide()">&#9664; Previous</button>
+    <select class="slide-select" id="slideSelect" onchange="goToSlide(parseInt(this.value, 10))" aria-label="Select slide"></select>
+    <span class="slide-counter" id="slideCounter">1 / 23</span>
+    <button class="nav-btn nav-btn-primary" id="btnNext" type="button" onclick="nextSlide()">Next &#9654;</button>
+    <button class="nav-btn" id="btnPrint" type="button" onclick="window.print()" title="Print slide deck">Print</button>
+    <button class="nav-btn" id="btnFullscreen" type="button" onclick="togglePresentationFullscreen()" title="Toggle Fullscreen (F)">Fullscreen</button>
+  </div>
+</div>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+<div class="stage-wrapper" id="stageWrapper">
+  <button class="side-nav side-prev" id="sidePrev" type="button" onclick="prevSlide()" title="Previous slide">&#10094;</button>
+  <button class="side-nav side-next" id="sideNext" type="button" onclick="nextSlide()" title="Next slide">&#10095;</button>
+
+  <div class="slide-stage" id="slideStage">
+
+    <!-- SLIDE 1 -->
+    <section class="slide active" data-title="1. Breaking the B2 Vocabulary Plateau">
+      <img src="images/vocab/enac_header.png" alt="ENAC Subdivision LH/LAN The Languages Department" class="cover-header">
+      <img src="images/vocab/mcta_logo.png" alt="MCTA" class="cover-mcta">
+      <img src="images/vocab/vocab_book.png" alt="Vocabulary" style="position:absolute; left:340px; top:118px; width:280px; height:186px; object-fit:contain;">
+      <div style="position:absolute; left:80px; right:80px; top:326px; text-align:center; font-size:36px; font-weight:bold; color:var(--navy); line-height:1.2;">
+        Breaking the B2 Vocabulary Plateau
+      </div>
+      <div style="position:absolute; left:110px; right:110px; top:388px; text-align:center; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; font-size:16px; font-weight:600; color:var(--slate-600);">
+        90-Minute Interactive Vocabulary Session &bull; Active Upgrading, Collocations &amp; Spoken Retrieval
+      </div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide" data-title="2. Master Session Timeline (90 Mins)">
+      <div class="full-slide">
+        <div class="full-header">
+          <div class="full-title">Master Session Timeline (90 Minutes)</div>
+          <span class="full-badge">Session Overview</span>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:15%;">Time</th>
+              <th style="width:24%;">Phase</th>
+              <th style="width:44%;">Core Objective &amp; Activity</th>
+              <th style="width:17%;">Grouping</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>0:00 &ndash; 0:15</strong><br>(15 mins)</td>
+              <td><strong>1. The B2 Plateau &amp; The Cognate Trap</strong></td>
+              <td>Diagnostic hook contrasting stiff French-influenced phrasing with natural English; identifying register shifts and false friends.</td>
+              <td>Plenary + Pair Buzz</td>
+            </tr>
+            <tr>
+              <td><strong>0:15 &ndash; 0:35</strong><br>(20 mins)</td>
+              <td><strong>2. Depth Over Breadth</strong></td>
+              <td>Shifting from isolated words to lexical chunks and phrasal verbs; &ldquo;Upgrade the Clich&eacute;&rdquo; formal vs. casual rewrite challenge.</td>
+              <td>8&ndash;10 Groups of 4&ndash;5</td>
+            </tr>
+            <tr>
+              <td><strong>0:35 &ndash; 0:55</strong><br>(20 mins)</td>
+              <td><strong>3. Word-Building &amp; Precision</strong></td>
+              <td>Leveraging affixation families and eliminating vague B1 umbrella verbs; &ldquo;Taboo Verbs&rdquo; paragraph editing sprint.</td>
+              <td>Pairs</td>
+            </tr>
+            <tr>
+              <td><strong>0:55 &ndash; 1:15</strong><br>(20 mins)</td>
+              <td><strong>4. High-ROI Acquisition Systems</strong></td>
+              <td>Four-step daily study workflow (Rule of Three, Lexical Neighborhoods, 24-Hour Output Rule, Active Recall) + habit audit.</td>
+              <td>Individual + Trio Share</td>
+            </tr>
+            <tr>
+              <td><strong>1:15 &ndash; 1:30</strong><br>(15 mins)</td>
+              <td><strong>5. Output Challenge &amp; Action Plan</strong></td>
+              <td>&ldquo;3-Word Pitch&rdquo; spontaneous speaking game using session target language + personal 14-day study commitment.</td>
+              <td>Groups of 4</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide" data-title="3. Phase 1: The B2 Plateau &amp; Cognate Trap">
+      <div class="banner-band"></div>
+      <div class="banner-accent"></div>
+      <div class="banner-kicker">Phase 1 &bull; 15 Minutes</div>
+      <div class="banner-title">The B2 Plateau &amp;<br>The Cognate Trap</div>
+      <div class="banner-sub">Plenary + Pair Buzz &bull; Diagnostic Hook</div>
+      <img src="images/vocab/vocab_book.png" alt="" class="banner-book">
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide" data-title="4. Why Do B2 Learners Feel Stuck?">
+      <div class="split-left">
+        <div class="phase-kicker">Phase 1 &bull; 0:00&ndash;0:15</div>
+        <div class="left-title-box" style="top:64px; font-size:28px; line-height:1.2;">The B2<br>Plateau</div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <div class="split-meta">Closing the gap between<br>reading &amp; speaking</div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <div class="slide-heading">Why Do B2 Learners Feel Stuck?</div>
+        <div class="list-stack">
+          <div class="list-item">
+            <strong>4,000&ndash;5,000 Words Recognized:</strong> Reaching B2 means you can survive almost any situation, yet speaking and writing still feel limited.
+          </div>
+          <div class="list-item">
+            <strong>Receptive vs. Productive Gap:</strong> Moving toward C1 requires closing the gap between words you understand when reading and words you actively deploy in conversation.
+          </div>
+          <div class="list-item">
+            <strong>The Cognate Trap:</strong> French speakers naturally rely on formal Latinate cognates, making everyday speech sound stiff or inaccurate.
+          </div>
+          <div class="card card-amber">
+            <span class="card-label">Workshop Shift</span>
+            Replace passive note-taking with <strong>active lexical upgrading</strong>, <strong>collocation building</strong>, and <strong>immediate spoken retrieval</strong>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide" data-title="5. Prompt 1A: Diagnostic Hook">
+      <div class="split-left">
+        <div class="phase-kicker">Phase 1 &bull; Pair Task</div>
+        <div class="left-title-box" style="top:64px; font-size:27px; line-height:1.2;">Diagnostic<br>Hook (1A)</div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <div class="split-meta">Pairs &bull; 4 Minutes</div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <div class="slide-heading">Compare These Two Ways of Expressing the Same Idea</div>
+        <div class="card card-amber" style="font-size:17px; line-height:1.5;">
+          <span class="card-label">Sentence A</span>
+          &ldquo;We must <span class="u">ameliorate</span> the <span class="u">actual</span> situation to avoid a <span class="u">deception</span>.&rdquo;
+        </div>
+        <div class="card card-green" style="font-size:17px; line-height:1.5;">
+          <span class="card-label">Sentence B</span>
+          &ldquo;We need to <span class="u-green">improve</span> the <span class="u-green">current</span> situation so we aren&rsquo;t <span class="u-green">let down</span>.&rdquo;
+        </div>
+        <div class="card card-sky">
+          <span class="card-label">Task (4 mins in pairs)</span>
+          Identify the <strong>three specific lexical traps</strong> in Sentence A. Why does Sentence A sound unnatural to an English ear?
+        </div>
+        <div class="timer-row" data-seconds="240">
+          <span class="timer-label">Pair Buzz Countdown</span>
+          <div class="timer-controls">
+            <span class="timer-display">04:00</span>
+            <button type="button" class="timer-btn timer-btn-start" onclick="toggleTimer(this)">Start</button>
+            <button type="button" class="timer-btn" onclick="resetTimer(this)">Reset</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6 -->
+    <section class="slide" data-title="6. Answer Key 1A: Three Lexical Traps">
+      <div class="split-left">
+        <div class="phase-kicker">Phase 1 &bull; Answer Key</div>
+        <div class="left-title-box" style="top:64px; font-size:27px; line-height:1.2;">Answer Key<br>(Slide 1A)</div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <div class="split-meta">Register Mismatches &amp;<br>False Friends</div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <div class="slide-heading">Three Specific Lexical Traps in Sentence A</div>
+        <div class="list-stack" style="font-size:13.8px; gap:9px;">
+          <div class="list-item">
+            <strong>1. Ameliorate (Register Mismatch):</strong> Directly imported from French <span class="italic">am&eacute;liorer</span>. Grammatically valid in English, but strictly reserved for formal policy, legal, or medical contexts (e.g., <span class="italic">ameliorating poverty</span>). Use <span class="green">improve</span>, <span class="green">fix</span>, or <span class="green">sort out</span> in everyday speech.
+          </div>
+          <div class="list-item">
+            <strong>2. Actual (False Friend / Faux Ami):</strong> Means &ldquo;real&rdquo; or &ldquo;existing in fact&rdquo; (from <span class="italic">en fait</span>), never &ldquo;present-day&rdquo; (<span class="italic">actuel</span>). Correct equivalents: <span class="green">current</span>, <span class="green">present</span>, or <span class="green">ongoing</span>.
+          </div>
+          <div class="list-item">
+            <strong>3. Deception (False Friend / Faux Ami):</strong> Means deliberate trickery or fraud (<span class="italic">tromperie</span>), not emotional disappointment (<span class="italic">d&eacute;ception</span>). Correct equivalents: <span class="green">disappointment</span> or the phrasal verb <span class="green">to be let down</span>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7 -->
+    <section class="slide" data-title="7. Phase 2: Depth Over Breadth">
+      <div class="banner-band"></div>
+      <div class="banner-accent"></div>
+      <div class="banner-kicker">Phase 2 &bull; 20 Minutes</div>
+      <div class="banner-title">Depth Over Breadth &mdash;<br>Chunks &amp; Register</div>
+      <div class="banner-sub">8&ndash;10 Groups of 4&ndash;5 &bull; &ldquo;Upgrade the Clich&eacute;&rdquo;</div>
+      <img src="images/vocab/vocab_book.png" alt="" class="banner-book">
+    </section>
+
+    <!-- SLIDE 8 -->
+    <section class="slide" data-title="8. Chunks &amp; French-Speaker Asymmetry">
+      <div class="split-left">
+        <div class="phase-kicker">Phase 2 &bull; 0:15&ndash;0:35</div>
+        <div class="left-title-box" style="top:64px; font-size:27px; line-height:1.2;">Chunks &amp;<br>Register</div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <div class="split-meta">Latinate vs. Germanic<br>Phrasal Verbs</div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <div class="slide-heading">Pre-Assembled Chunks &amp; French-Speaker Asymmetry</div>
+        <div class="card">
+          Fluent speakers do not assemble sentences word by word from grammar rules; they retrieve pre-assembled <strong>lexical chunks</strong> and <strong>collocations</strong>.
+        </div>
+        <div class="card card-sky">
+          <span class="card-label">The Classic French-Speaker Asymmetry</span>
+          Because Latinate verbs look familiar, French learners often avoid everyday Germanic phrasal verbs, making casual speech sound overly stiff.
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Familiar Latinate Verb (Formal)</th>
+              <th>Everyday Phrasal Verb (Natural Spoken)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>postpone</td>
+              <td><span class="green">put off</span></td>
+            </tr>
+            <tr>
+              <td>tolerate</td>
+              <td><span class="green">put up with</span></td>
+            </tr>
+            <tr>
+              <td>investigate</td>
+              <td><span class="green">look into</span></td>
+            </tr>
+            <tr>
+              <td>cancel</td>
+              <td><span class="green">call off</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SLIDE 9 -->
+    <section class="slide" data-title="9. Prompt 2A: Upgrade the Clich&eacute;">
+      <div class="split-left">
+        <div class="phase-kicker">Phase 2 &bull; Group Activity</div>
+        <div class="left-title-box" style="top:60px; font-size:26px; line-height:1.2;">&ldquo;Upgrade the<br>Clich&eacute;&rdquo; (2A)</div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <div class="split-meta">Groups of 4&ndash;5 &bull; 8 Minutes<br>+ 5 min Plenary Debrief</div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <div class="slide-heading">Rewrite Each B1 Sentence in Two Distinct Registers</div>
+        <div class="card card-sky" style="padding:9px 13px; font-size:13.5px;">
+          Rewrite each sentence twice: once for a <strong>Formal Business Email</strong> and once for <strong>Natural, Idiomatic Spoken English</strong>.
+        </div>
+        <div class="list-stack" style="font-size:14px; gap:7px;">
+          <div class="list-item" style="padding:8px 12px;">1. &ldquo;The meeting was cancelled because of bad weather.&rdquo;</div>
+          <div class="list-item" style="padding:8px 12px;">2. &ldquo;She was very angry about the mistake.&rdquo;</div>
+          <div class="list-item" style="padding:8px 12px;">3. &ldquo;We need to think carefully about this problem before we decide.&rdquo;</div>
+          <div class="list-item" style="padding:8px 12px;">4. &ldquo;Sales went down a lot last month.&rdquo;</div>
+          <div class="list-item" style="padding:8px 12px;">5. &ldquo;I cannot accept this behavior anymore.&rdquo;</div>
+        </div>
+        <div class="timer-row" data-seconds="480">
+          <span class="timer-label">Group Sprint Countdown</span>
+          <div class="timer-controls">
+            <span class="timer-display">08:00</span>
+            <button type="button" class="timer-btn timer-btn-start" onclick="toggleTimer(this)">Start</button>
+            <button type="button" class="timer-btn" onclick="resetTimer(this)">Reset</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10 -->
+    <section class="slide" data-title="10. Answer Key 2A: Upgrade the Clich&eacute;">
+      <div class="full-slide">
+        <div class="full-header">
+          <div class="full-title">Answer Key (Slide 2A): Formal vs. Natural Spoken Upgrades</div>
+          <span class="full-badge">Phase 2 Debrief</span>
+        </div>
+        <table class="data-table" style="font-size:13.2px;">
+          <thead>
+            <tr>
+              <th style="width:29%;">Basic B1 Sentence</th>
+              <th style="width:36%;">Formal Register Upgrade</th>
+              <th style="width:35%;">Natural Spoken / Phrasal Upgrade</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. The meeting was cancelled because of bad weather.</td>
+              <td>The meeting was <strong>postponed due to adverse weather conditions</strong>.</td>
+              <td>The meeting got <strong>called off</strong> because the weather was <strong>awful</strong>.</td>
+            </tr>
+            <tr>
+              <td>2. She was very angry about the mistake.</td>
+              <td>She expressed <strong>strong dissatisfaction regarding the oversight</strong>.</td>
+              <td>She was <strong>furious / livid</strong> about the <strong>mix-up</strong>.</td>
+            </tr>
+            <tr>
+              <td>3. We need to think carefully about this problem before we decide.</td>
+              <td>We must <strong>carefully weigh the implications</strong> before <strong>reaching a decision</strong>.</td>
+              <td>We need to <strong>mull this over / weigh up</strong> our options before we <strong>make up our minds</strong>.</td>
+            </tr>
+            <tr>
+              <td>4. Sales went down a lot last month.</td>
+              <td>Revenue <strong>experienced a sharp decline</strong> over the previous month.</td>
+              <td>Sales <strong>plummeted / took a nosedive</strong> last month.</td>
+            </tr>
+            <tr>
+              <td>5. I cannot accept this behavior anymore.</td>
+              <td>Such conduct is <strong>no longer acceptable / sustainable</strong>.</td>
+              <td>I can&rsquo;t <strong>put up with</strong> this behavior anymore.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SLIDE 11 -->
+    <section class="slide" data-title="11. Phase 3: Word-Building &amp; Precision">
+      <div class="banner-band"></div>
+      <div class="banner-accent"></div>
+      <div class="banner-kicker">Phase 3 &bull; 20 Minutes</div>
+      <div class="banner-title">Word-Building &amp;<br>Lexical Precision</div>
+      <div class="banner-sub">Pairs &bull; Affixation &amp; &ldquo;Taboo Words&rdquo; Sprint</div>
+      <img src="images/vocab/vocab_book.png" alt="" class="banner-book">
+    </section>
+
+    <!-- SLIDE 12 -->
+    <section class="slide" data-title="12. Affixation &amp; Banned Umbrella Words">
+      <div class="split-left">
+        <div class="phase-kicker">Phase 3 &bull; 0:35&ndash;0:55</div>
+        <div class="left-title-box" style="top:58px; font-size:27px; line-height:1.2;">Word-Building<br>&amp; Precision</div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <div class="split-meta">Affixation Families &amp;<br>Banning Vague Verbs</div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <div class="slide-heading">Unlocking Word Families &amp; Eliminating Lazy B1 Words</div>
+        <div class="card card-sky">
+          <span class="card-label">1. Affixation Families</span>
+          Mastering one root word unlocks four or five grammatical slots:
+          <div class="pill-row" style="margin-top:8px;">
+            <span class="pill">predict [v]</span>
+            <span class="pill">&rarr; predictable [adj]</span>
+            <span class="pill">&rarr; unpredictability [n]</span>
+            <span class="pill">&rarr; unpredictably [adv]</span>
+          </div>
+        </div>
+        <div class="card card-amber">
+          <span class="card-label">2. Ban on &ldquo;Lazy&rdquo; B1 Umbrella Words</span>
+          Eliminate vague umbrella words that dilute precision in B2 writing and speaking:
+          <div class="pill-row" style="margin-top:8px;">
+            <span class="pill pill-ban">get</span>
+            <span class="pill pill-ban">make</span>
+            <span class="pill pill-ban">do</span>
+            <span class="pill pill-ban">good</span>
+            <span class="pill pill-ban">bad</span>
+            <span class="pill pill-ban">say</span>
+            <span class="pill pill-ban">thing</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 13 -->
+    <section class="slide" data-title="13. Prompt 3A: Taboo Words Editing Sprint">
+      <div class="split-left">
+        <div class="phase-kicker">Phase 3 &bull; Pair Activity</div>
+        <div class="left-title-box" style="top:58px; font-size:26px; line-height:1.2;">&ldquo;Taboo Words&rdquo;<br>Sprint (3A)</div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <div class="split-meta">Pairs &bull; 9 Minutes<br>+ 6 min Nuance Comparison</div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <div class="slide-heading">Replace All 12 Underlined B1 Words (Professional Context)</div>
+        <div class="card" style="font-size:14.5px; line-height:1.62; background:#ffffff;">
+          &ldquo;Last year, our company <span class="u">got</span> (1) a <span class="u">bad</span> (2) reputation because customer service was slow. Management decided to <span class="u">do</span> (3) a new training program to <span class="u">make</span> (4) better results. At first, many employees <span class="u">said</span> (5) that the new rules were too hard to follow, and productivity <span class="u">got</span> (6) worse. However, the team leader <span class="u">gave</span> (7) clear feedback and helped staff <span class="u">get</span> (8) new skills. Within six months, we <span class="u">made</span> (9) a <span class="u">good</span> (10) improvement in client satisfaction, and several competitors <span class="u">said</span> (11) our turnaround was a <span class="u">big</span> (12) success.&rdquo;
+        </div>
+        <div class="timer-row" data-seconds="540">
+          <span class="timer-label">Editing Sprint Countdown</span>
+          <div class="timer-controls">
+            <span class="timer-display">09:00</span>
+            <button type="button" class="timer-btn timer-btn-start" onclick="toggleTimer(this)">Start</button>
+            <button type="button" class="timer-btn" onclick="resetTimer(this)">Reset</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 14 -->
+    <section class="slide" data-title="14. Answer Key 3A: Sample Model Upgrades">
+      <div class="split-left">
+        <div class="phase-kicker">Phase 3 &bull; Answer Key</div>
+        <div class="left-title-box" style="top:60px; font-size:26px; line-height:1.2;">Answer Key<br>(Slide 3A)</div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <div class="split-meta">Sample Model Upgrades<br>&amp; Subtle Nuances</div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <div class="slide-heading">Sample Model Upgrades (B2/C1 Precision)</div>
+        <div class="card card-green" style="font-size:13.8px; line-height:1.6;">
+          &ldquo;Last year, our company <span class="green">acquired / earned</span> (1) a <span class="green">damaging / poor / tarnished</span> (2) reputation because customer service was sluggish. Management decided to <span class="green">implement / roll out</span> (3) a new training program to <span class="green">achieve / generate</span> (4) stronger results. At first, many employees <span class="green">argued / claimed</span> (5) that the new guidelines were overly complex, and productivity <span class="green">deteriorated / declined</span> (6). However, the team leader <span class="green">provided / delivered</span> (7) constructive feedback and helped staff <span class="green">develop / master</span> (8) essential skills. Within six months, we <span class="green">achieved / recorded</span> (9) a <span class="green">substantial / marked</span> (10) improvement in client satisfaction, and several competitors <span class="green">acknowledged / conceded</span> (11) that our turnaround was a <span class="green">major / resounding</span> (12) success.&rdquo;
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 15 -->
+    <section class="slide" data-title="15. Phase 4: High-ROI Acquisition Systems">
+      <div class="banner-band"></div>
+      <div class="banner-accent"></div>
+      <div class="banner-kicker">Phase 4 &bull; 20 Minutes</div>
+      <div class="banner-title">High-ROI<br>Acquisition Systems</div>
+      <div class="banner-sub">Individual + Trio Share &bull; 15-Minute Daily Routine</div>
+      <img src="images/vocab/vocab_book.png" alt="" class="banner-book">
+    </section>
+
+    <!-- SLIDE 16 -->
+    <section class="slide" data-title="16. Four-Step Daily Study Workflow">
+      <div class="split-left">
+        <div class="phase-kicker">Phase 4 &bull; 0:55&ndash;1:15</div>
+        <div class="left-title-box" style="top:58px; font-size:26px; line-height:1.2;">15-Minute<br>Daily Routine</div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <div class="split-meta">Four Cognitive<br>Principles</div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <div class="slide-heading">Stop Collecting Long, Unreviewed Bilingual Lists</div>
+        <div class="list-stack" style="font-size:13.2px; gap:8px;">
+          <div class="list-item" style="padding:8px 12px;">
+            <strong>1. The Rule of Three (Anti-Overload Filter):</strong> Extract a maximum of <strong>3 high-utility chunks</strong> per session&mdash;never 20. Consistency over 30 days yields 90 active expressions.
+          </div>
+          <div class="list-item" style="padding:8px 12px;">
+            <strong>2. Log the Lexical Neighborhood:</strong> Never record a single word in isolation. Log full sentence context, natural collocations, one synonym/antonym, and register notes.
+          </div>
+          <div class="list-item" style="padding:8px 12px;">
+            <strong>3. The 24-Hour Forced Output Rule:</strong> Passive recognition decays rapidly. Use the new chunk in an email, voice note, journal entry, or conversation within 24 hours.
+          </div>
+          <div class="list-item" style="padding:8px 12px;">
+            <strong>4. Active Recall Over Passive Re-Reading:</strong> Use spaced-repetition flashcards with a <strong>gapped context sentence</strong> on the front and the target chunk on the back.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 17 -->
+    <section class="slide" data-title="17. Notebook Makeover: B1 vs. B2 Entry">
+      <div class="full-slide">
+        <div class="full-header">
+          <div class="full-title">Notebook Makeover: Isolated Word vs. Lexical Neighborhood</div>
+          <span class="full-badge">Phase 4 Model</span>
+        </div>
+        <table class="data-table" style="font-size:13.5px;">
+          <thead>
+            <tr>
+              <th style="width:34%;">Ineffective B1 Notebook Entry</th>
+              <th style="width:66%;">High-ROI B2 Lexical Neighborhood Entry</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="italic">to tackle = s&rsquo;attaquer &agrave; / aborder</span></td>
+              <td>
+                <strong>Target Chunk:</strong> to tackle a problem / tackle an issue head-on<br>
+                <strong>Context Sentence:</strong> <span class="italic">&ldquo;The government needs to tackle inflation before it spirals out of control.&rdquo;</span><br>
+                <strong>Register &amp; Collocations:</strong> Neutral/Professional. Also: <span class="italic">tackle climate change, tackle inequality</span>.
+              </td>
+            </tr>
+            <tr>
+              <td><span class="italic">reluctant = r&eacute;ticent</span></td>
+              <td>
+                <strong>Target Chunk:</strong> to be reluctant to do something<br>
+                <strong>Context Sentence:</strong> <span class="italic">&ldquo;Investors are often reluctant to back untested startups.&rdquo;</span><br>
+                <strong>Antonym:</strong> eager to / willing to. (Note grammar: followed by <span class="italic">to</span> + infinitive, not <span class="italic">-ing</span>).
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SLIDE 18 -->
+    <section class="slide" data-title="18. Trio Habit Audit">
+      <div class="split-left">
+        <div class="phase-kicker">Phase 4 &bull; Trio Share</div>
+        <div class="left-title-box" style="top:64px; font-size:27px; line-height:1.2;">Trio Habit<br>Audit</div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <div class="split-meta">Groups of 3 &bull; 10 Minutes</div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <div class="slide-heading">Audit Your Current Vocabulary Workflow</div>
+        <div class="list-stack">
+          <div class="list-item">
+            <strong>Step 1 &mdash; Share:</strong> Explain to your trio how you currently record and review new English words.
+          </div>
+          <div class="card card-amber">
+            <span class="card-label">Step 2 &mdash; Drop One Passive Habit</span>
+            Identify <strong>one passive habit to drop</strong> (e.g., translating every word while reading, or keeping unreviewed bilingual lists).
+          </div>
+          <div class="card card-green">
+            <span class="card-label">Step 3 &mdash; Adopt One Active Habit</span>
+            Identify <strong>one active habit to adopt</strong> from the 4-step system (Rule of Three, Lexical Neighborhoods, 24-Hour Output, or Gapped Flashcards).
+          </div>
+        </div>
+        <div class="timer-row" data-seconds="600">
+          <span class="timer-label">Trio Audit Countdown</span>
+          <div class="timer-controls">
+            <span class="timer-display">10:00</span>
+            <button type="button" class="timer-btn timer-btn-start" onclick="toggleTimer(this)">Start</button>
+            <button type="button" class="timer-btn" onclick="resetTimer(this)">Reset</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 19 -->
+    <section class="slide" data-title="19. Phase 5: Output Challenge &amp; Action Plan">
+      <div class="banner-band"></div>
+      <div class="banner-accent"></div>
+      <div class="banner-kicker">Phase 5 &bull; 15 Minutes</div>
+      <div class="banner-title">Output Challenge &amp;<br>14-Day Action Plan</div>
+      <div class="banner-sub">Groups of 4 &bull; &ldquo;The 3-Word Pitch&rdquo; &amp; Exit Ticket</div>
+      <img src="images/vocab/vocab_book.png" alt="" class="banner-book">
+    </section>
+
+    <!-- SLIDE 20 -->
+    <section class="slide" data-title="20. Prompt 5A: The 3-Word Pitch">
+      <div class="split-left">
+        <div class="phase-kicker">Phase 5 &bull; Activation Game</div>
+        <div class="left-title-box" style="top:58px; font-size:26px; line-height:1.2;">&ldquo;The 3-Word<br>Pitch&rdquo; (5A)</div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <div class="split-meta">Groups of 4 &bull; 10 Minutes<br>90 Seconds per Speaker</div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <div class="slide-heading">Speak for 90 Seconds Using Your 3 Chosen Expressions</div>
+        <div class="card card-sky" style="font-size:13.5px; padding:10px 13px;">
+          Select <strong>3 upgraded collocations or phrasal verbs</strong> from Phases 1&ndash;3 and write them down visibly. Work all 3 into your argument naturally while groupmates check each off.
+        </div>
+        <div class="list-stack" style="font-size:14px; gap:8px;">
+          <div class="list-item"><strong>Prompt A:</strong> One major change your industry or field of study urgently needs.</div>
+          <div class="list-item"><strong>Prompt B:</strong> A mistake or setback that ended up teaching you something valuable.</div>
+          <div class="list-item"><strong>Prompt C:</strong> Why remote work or artificial intelligence is either overrated or underrated.</div>
+        </div>
+        <div class="timer-row" data-seconds="90">
+          <span class="timer-label">Speaker Pitch Timer (90s)</span>
+          <div class="timer-controls">
+            <span class="timer-display">01:30</span>
+            <button type="button" class="timer-btn timer-btn-start" onclick="toggleTimer(this)">Start</button>
+            <button type="button" class="timer-btn" onclick="resetTimer(this)">Reset</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 21 -->
+    <section class="slide" data-title="21. Wrap-Up &amp; 14-Day Exit Ticket">
+      <div class="split-left">
+        <div class="phase-kicker">Phase 5 &bull; Exit Ticket</div>
+        <div class="left-title-box" style="top:58px; font-size:26px; line-height:1.2;">14-Day<br>Action Plan</div>
+        <div class="split-rule-top"></div>
+        <div class="split-rule-mid"></div>
+        <div class="split-meta">Wrap-Up &bull; 5 Minutes</div>
+        <img src="images/vocab/vocab_book.png" alt="" class="split-book">
+      </div>
+      <div class="split-right">
+        <div class="slide-heading">Workshop Wrap-Up &amp; Exit Ticket</div>
+        <div class="card">
+          Before leaving, write down on your phone or notebook <strong>one concrete change</strong> you will apply to your English routine over the next <strong>14 days</strong>.
+        </div>
+        <div class="card card-green">
+          <span class="card-label">Model Commitment</span>
+          <span class="italic">&ldquo;Every morning on my commute, I will log 3 collocations from a podcast in full sentences and use one in a work message before 5 PM.&rdquo;</span>
+        </div>
+        <div class="card card-amber">
+          <span class="card-label">Remember</span>
+          Consistency over 30 days at 3 chunks a day = <strong>90 active expressions</strong> ready for real conversation.
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 22 -->
+    <section class="slide" data-title="22. Questions?">
+      <div class="banner-band"></div>
+      <div class="banner-accent"></div>
+      <div class="banner-title" style="top:185px; font-size:66px;">Questions</div>
+      <div style="position:absolute; left:672px; top:270px; width:196px; height:246px; background:var(--sky); border-radius:10px; box-shadow:0 8px 24px rgba(2, 132, 199, 0.2); display:flex; align-items:center; justify-content:center; color:#ffffff; font-size:173.5px; line-height:1;">?</div>
+    </section>
+
+    <!-- SLIDE 23 -->
+    <section class="slide" data-title="23. Thank-you!">
+      <img src="images/vocab/enac_header.png" alt="ENAC Subdivision LH/LAN The Languages Department" class="cover-header">
+      <img src="images/vocab/mcta_logo.png" alt="MCTA" class="cover-mcta">
+      <div style="position:absolute; left:351px; top:171px; font-size:39.8px; font-weight:bold; color:var(--navy);">Thank-you!</div>
+      <div style="position:absolute; left:283px; top:243px; font-size:39.8px; font-weight:bold; color:var(--navy);">Welcome to ENAC</div>
+      <div style="position:absolute; left:148px; top:315px; font-size:39.8px; font-weight:bold; color:var(--navy);">&amp; enjoy the Adaptation Course</div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+  try {
+    if (window.self !== window.top) {
+      document.body.classList.add('in-iframe');
+    }
+  } catch (e) {
+    document.body.classList.add('in-iframe');
+  }
+
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var totalSlides = slides.length;
+  var currentIndex = 0;
+
+  var selectEl = document.getElementById('slideSelect');
+  slides.forEach(function (s, idx) {
+    var opt = document.createElement('option');
+    opt.value = idx;
+    opt.textContent = s.getAttribute('data-title') || ('Slide ' + (idx + 1));
+    selectEl.appendChild(opt);
+  });
+
+  function updateScale() {
+    var wrapper = document.getElementById('stageWrapper');
+    var stage = document.getElementById('slideStage');
+    var availW = wrapper.clientWidth - 116;
+    var availH = wrapper.clientHeight - 28;
+    if (availW < 320) availW = wrapper.clientWidth - 20;
+    var scale = Math.min(availW / 960, availH / 540, 1.45);
+    if (scale < 0.25) scale = 0.25;
+    stage.style.transform = 'scale(' + scale.toFixed(4) + ')';
+  }
+
+  function goToSlide(idx) {
+    if (idx < 0 || idx >= totalSlides) return;
+    slides[currentIndex].classList.remove('active');
+    currentIndex = idx;
+    slides[currentIndex].classList.add('active');
+
+    selectEl.value = String(currentIndex);
+    document.getElementById('slideCounter').textContent = (currentIndex + 1) + ' / ' + totalSlides;
+    document.getElementById('progressFill').style.width = (((currentIndex + 1) / totalSlides) * 100).toFixed(2) + '%';
+
+    var isFirst = currentIndex === 0;
+    var isLast = currentIndex === totalSlides - 1;
+    document.getElementById('btnPrev').disabled = isFirst;
+    document.getElementById('sidePrev').disabled = isFirst;
+    document.getElementById('btnNext').disabled = isLast;
+    document.getElementById('sideNext').disabled = isLast;
+
+    try {
+      sessionStorage.setItem('gsea_adapt_vocab_updated_slide', String(currentIndex));
+    } catch (e) {}
+  }
+
+  function nextSlide() {
+    if (currentIndex < totalSlides - 1) goToSlide(currentIndex + 1);
+  }
+
+  function prevSlide() {
+    if (currentIndex > 0) goToSlide(currentIndex - 1);
+  }
+
+  function togglePresentationFullscreen() {
+    var docEl = document.documentElement;
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+      if (docEl.requestFullscreen) docEl.requestFullscreen();
+      else if (docEl.webkitRequestFullscreen) docEl.webkitRequestFullscreen();
+    } else {
+      if (document.exitFullscreen) document.exitFullscreen();
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    }
+  }
+
+  /* Built-in offline countdown timers */
+  function formatTime(totalSec) {
+    var mins = Math.floor(totalSec / 60);
+    var secs = totalSec % 60;
+    return (mins < 10 ? '0' : '') + mins + ':' + (secs < 10 ? '0' : '') + secs;
+  }
+
+  function toggleTimer(btn) {
+    var row = btn.closest('.timer-row');
+    var display = row.querySelector('.timer-display');
+    if (row._interval) {
+      clearInterval(row._interval);
+      row._interval = null;
+      btn.textContent = 'Start';
+      return;
+    }
+    if (typeof row._remaining !== 'number') {
+      row._remaining = parseInt(row.getAttribute('data-seconds'), 10) || 60;
+    }
+    if (row._remaining <= 0) {
+      row._remaining = parseInt(row.getAttribute('data-seconds'), 10) || 60;
+      display.classList.remove('done');
+    }
+    btn.textContent = 'Pause';
+    row._interval = setInterval(function () {
+      row._remaining -= 1;
+      if (row._remaining <= 0) {
+        row._remaining = 0;
+        clearInterval(row._interval);
+        row._interval = null;
+        btn.textContent = 'Start';
+        display.classList.add('done');
+      }
+      display.textContent = formatTime(row._remaining);
+    }, 1000);
+  }
+
+  function resetTimer(btn) {
+    var row = btn.closest('.timer-row');
+    var startBtn = row.querySelector('.timer-btn-start');
+    var display = row.querySelector('.timer-display');
+    if (row._interval) {
+      clearInterval(row._interval);
+      row._interval = null;
+    }
+    var base = parseInt(row.getAttribute('data-seconds'), 10) || 60;
+    row._remaining = base;
+    display.textContent = formatTime(base);
+    display.classList.remove('done');
+    startBtn.textContent = 'Start';
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.target && (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+      e.preventDefault();
+      nextSlide();
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      prevSlide();
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      goToSlide(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      goToSlide(totalSlides - 1);
+    } else if (e.key === 'f' || e.key === 'F') {
+      e.preventDefault();
+      togglePresentationFullscreen();
+    }
+  });
+
+  var touchStartX = null;
+  document.addEventListener('touchstart', function (e) {
+    if (e.changedTouches && e.changedTouches.length === 1) {
+      touchStartX = e.changedTouches[0].clientX;
+    }
+  }, { passive: true });
+
+  document.addEventListener('touchend', function (e) {
+    if (touchStartX === null || !e.changedTouches || e.changedTouches.length !== 1) return;
+    var dx = e.changedTouches[0].clientX - touchStartX;
+    touchStartX = null;
+    if (Math.abs(dx) > 48) {
+      if (dx < 0) nextSlide();
+      else prevSlide();
+    }
+  }, { passive: true });
+
+  window.addEventListener('resize', updateScale);
+  window.addEventListener('load', function () {
+    updateScale();
+    try {
+      var hashMatch = window.location.hash.match(/slide-?(\d+)/i);
+      if (hashMatch) {
+        var idx = parseInt(hashMatch[1], 10) - 1;
+        if (!isNaN(idx) && idx >= 0 && idx < totalSlides) {
+          goToSlide(idx);
+          return;
+        }
+      }
+      var saved = sessionStorage.getItem('gsea_adapt_vocab_updated_slide');
+      if (saved !== null) {
+        var savedIdx = parseInt(saved, 10);
+        if (!isNaN(savedIdx) && savedIdx >= 0 && savedIdx < totalSlides) {
+          goToSlide(savedIdx);
+          return;
+        }
+      }
+    } catch (e) {}
+    goToSlide(0);
+  });
+</script>
+</body>
+</html>
